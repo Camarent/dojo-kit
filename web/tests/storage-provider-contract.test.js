@@ -2,7 +2,9 @@
 const nodeTest = require('node:test');
 const assert = require('node:assert');
 const { createFakeProvider } = require('./storage-fake-provider.js');
+const { createFakeApi } = require('./storage-fake-http-api.js');
 const adapters = require('../storage/adapters.js');
+const http = require('../storage/http.js');
 
 const COURSE = 'contract-course';
 const KEY = 'progress';
@@ -151,3 +153,31 @@ runContract('fake provider', (opts) => {
 });
 runContract('built-in artifact', artifactProvider, { conflicts: false });
 runContract('built-in local', localProvider, { conflicts: false, errors: false, absent: false });
+
+/* HTTP provider over the fake learn-platform API; opts.absent signs the fake out. No error injection:
+ * a revoked or unavailable retry has no HTTP form here (retry coverage is in the HTTP extra tests). */
+function httpProvider(opts) {
+  const api = createFakeApi({ course: COURSE, apiBase: '/api', sessionUrl: '/api/session' });
+  if (opts.absent) api.setSession(false);
+  const provider = http.create({ apiBase: '/api', sessionUrl: '/api/session', fetch: api.fetch, currentPath: () => '/course' });
+  return { provider, injectError: (code, n) => api.inject(code, n) };
+}
+runContract('http', httpProvider, { errors: false });
+
+nodeTest('http: writes send If-Match as a quoted version', async () => {
+  const api = createFakeApi({ course: COURSE, apiBase: '/api', sessionUrl: '/api/session' });
+  const provider = http.create({ apiBase: '/api', sessionUrl: '/api/session', fetch: api.fetch });
+  const ref = (await provider.openRef({ courseId: COURSE, key: 'progress' })).ref;
+  await ref.set({ a: 1 }, 0);
+  const put = api.calls.filter((c) => c.method === 'PUT').pop();
+  assert.strictEqual(put.headers['if-match'], '"v0"');
+});
+
+nodeTest('http: a part key over 128 characters is refused without a request', async () => {
+  const api = createFakeApi({ course: COURSE, apiBase: '/api', sessionUrl: '/api/session' });
+  const provider = http.create({ apiBase: '/api', sessionUrl: '/api/session', fetch: api.fetch });
+  const opened = await provider.openRef({ courseId: COURSE, key: 'k'.repeat(123) });
+  await assert.rejects(opened.partRef(1).get(), { code: 'unavailable', detail: 'key-too-long' });
+  await assert.rejects(opened.partRef(1).set({ a: 1 }, 0), { code: 'unavailable', detail: 'key-too-long' });
+  assert.strictEqual(api.calls.filter((c) => c.url.indexOf('.part1') !== -1).length, 0);
+});

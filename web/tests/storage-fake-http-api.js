@@ -7,8 +7,8 @@
  *   opts.sessionUrl session URL (default '/api/session')
  *   opts.maxBytes  PUT body limit in characters, over it 413 (default 65536)
  * Routes:
- *   GET {apiBase}/{course}/docs/{key}  -> 200 + ETag v<N> (missing doc: v0, body null)
- *   PUT {apiBase}/{course}/docs/{key}  -> needs If-Match v<N> (428 missing, 400 malformed,
+ *   GET {apiBase}/{course}/docs/{key}  -> 200 + ETag "v<N>" (missing doc: v0, body null)
+ *   PUT {apiBase}/{course}/docs/{key}  -> needs If-Match "v<N>" (428 missing, 400 malformed,
  *                                        412 {error:'conflict', current_version} when stale),
  *                                        and X-CSRF-Token (403 {error:'csrf'} missing/stale)
  *   GET sessionUrl                     -> 200 {signedIn, csrfToken}
@@ -19,7 +19,7 @@
  */
 
 const KEY_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
-const IF_MATCH_RE = /^v(\d+)$/;
+const IF_MATCH_RE = /^"v(\d+)"$/;
 const INJECT_KINDS = {
   conflict: { status: 412, body: { error: 'conflict', current_version: 0 } },
   csrf: { status: 403, body: { error: 'csrf' } },
@@ -78,7 +78,7 @@ function createFakeApi(opts) {
     if (!KEY_RE.test(key)) return reply(404, { error: 'not-found' });
     if (method === 'GET') {
       const d = doc(key);
-      return reply(200, { body: d.body }, { etag: 'v' + d.version });
+      return reply(200, { body: d.body }, { etag: '"v' + d.version + '"' });
     }
     if (method !== 'PUT') return reply(405, { error: 'method' });
     if (headers['x-csrf-token'] !== session.csrf) return reply(403, { error: 'csrf' });
@@ -93,7 +93,7 @@ function createFakeApi(opts) {
     try { parsed = JSON.parse(body); } catch { return reply(400, { error: 'bad-body' }); }
     d.body = parsed;
     d.version += 1;
-    return reply(200, { version: d.version }, { etag: 'v' + d.version });
+    return reply(200, { version: d.version }, { etag: '"v' + d.version + '"' });
   }
 
   api.fetch = function fetch(url, init) {

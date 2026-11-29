@@ -7,6 +7,7 @@
     "storage/adapters.js",
     "storage/warn.js",
     "storage/parts.js",
+    "storage/http.js",
     "storage/body.js",
     "storage/write.js",
     "storage/remote-parts.js",

@@ -20,7 +20,7 @@ async function token(api) {
 
 function put(api, body, ifMatch, csrf) {
   const headers = { 'content-type': 'application/json' };
-  if (ifMatch !== undefined) headers['If-Match'] = ifMatch;
+  if (ifMatch !== undefined) headers['If-Match'] = '"' + ifMatch + '"';
   if (csrf !== undefined) headers['X-CSRF-Token'] = csrf;
   return api.fetch(DOC, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
 }
@@ -30,7 +30,7 @@ nodeTest('GET doc: 200 with ETag v0 for a missing doc', async () => {
   const r = await api.fetch(DOC);
   assert.strictEqual(r.status, 200);
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.headers.get('ETag'), 'v0');
+  assert.strictEqual(r.headers.get('ETag'), '"v0"');
   assert.deepStrictEqual((await r.json()).body, null);
 });
 
@@ -39,9 +39,9 @@ nodeTest('PUT doc: 200 with the new ETag, then GET returns the stored body', asy
   const csrf = await token(api);
   const r = await put(api, { lessons: 2 }, 'v0', csrf);
   assert.strictEqual(r.status, 200);
-  assert.strictEqual(r.headers.get('etag'), 'v1');
+  assert.strictEqual(r.headers.get('etag'), '"v1"');
   const g = await api.fetch(DOC);
-  assert.strictEqual(g.headers.get('etag'), 'v1');
+  assert.strictEqual(g.headers.get('etag'), '"v1"');
   assert.deepStrictEqual((await g.json()).body, { lessons: 2 });
 });
 
@@ -66,7 +66,7 @@ nodeTest('PUT without If-Match: 428', async () => {
 nodeTest('PUT with malformed If-Match: 400', async () => {
   const api = setup();
   const csrf = await token(api);
-  const r = await put(api, { a: 1 }, '"v0"', csrf);
+  const r = await put(api, { a: 1 }, 'bad', csrf);
   assert.strictEqual(r.status, 400);
   assert.strictEqual((await r.json()).error, 'bad-if-match');
 });
@@ -76,7 +76,7 @@ nodeTest('key not matching the pattern: 404 on GET and PUT', async () => {
   const csrf = await token(api);
   const bad = '/api/' + COURSE + '/docs/-bad';
   assert.strictEqual((await api.fetch(bad)).status, 404);
-  const r = await api.fetch(bad, { method: 'PUT', headers: { 'X-CSRF-Token': csrf, 'If-Match': 'v0' }, body: '{}' });
+  const r = await api.fetch(bad, { method: 'PUT', headers: { 'X-CSRF-Token': csrf, 'If-Match': '"v0"' }, body: '{}' });
   assert.strictEqual(r.status, 404);
   const long = '/api/' + COURSE + '/docs/' + 'a'.repeat(129);
   assert.strictEqual((await api.fetch(long)).status, 404);
@@ -170,6 +170,6 @@ nodeTest('calls records method, url, headers and body of each request', async ()
   assert.strictEqual(api.calls.length, 2);
   assert.strictEqual(api.calls[1].method, 'PUT');
   assert.strictEqual(api.calls[1].url, DOC);
-  assert.strictEqual(api.calls[1].headers['if-match'], 'v0');
+  assert.strictEqual(api.calls[1].headers['if-match'], '"v0"');
   assert.strictEqual(api.calls[1].body, '{"a":1}');
 });
