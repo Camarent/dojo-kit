@@ -119,6 +119,8 @@ fn validate_and_lock_use_web_beside_binary_from_decoy_cwd() -> Res {
     release_layout(&release)?;
     let course = root.join("course");
     copy_dir(&demo(), &course)?;
+    // Same as the build test: do not depend on the shared demo lock file, which another test run may be rewriting.
+    let _ = std::fs::remove_file(course.join("ids.lock"));
     // The release web/ reference has "hi" without a placeholder, so this course key is an error only with web.
     put(&course.join("i18n/en.json"), r#"{"hi":"Hello {name}"}"#)?;
     // Cwd with no web/ in it or any parent under root: only the beside-binary web/ can supply the reference.
