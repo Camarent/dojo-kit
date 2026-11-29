@@ -249,6 +249,7 @@
   "sync.step.local-error": "このブラウザへの保存に失敗しました",
   "sync.step.write-error": "書き込みエラー",
   "sync.step.ok": "正常",
+  "sync.step.signed-out": "サインアウト中です。進捗をサーバーに保存するにはサインインしてください",
   "session.crash.title": "画面を描画できませんでした",
   "session.crash.body": "これまでの進捗は保存されています。「続ける」を押すと、現在の問題からセッションを再開します。",
   "session.crash.continue": "続ける",

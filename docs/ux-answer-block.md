@@ -130,6 +130,7 @@ Choice options after grading:
 Empty submit (text input):
 
 - An empty or whitespace submit is not graded. It shows the inline line `session.emptyAnswer` (`web/types/gap.js:28`). Keys in `web/i18n/en.json:159`, `web/i18n/ru.json:171`, `web/i18n/fr.json:127`, `web/i18n/ja.json:127`.
+- The language files share one key set: a key added to `web/i18n/en.json` (e.g. `sync.step.signed-out`, a storage status line outside this block) must also exist in `ru`, `fr` and `ja`.
 
 Partial verdict (cloze):
 

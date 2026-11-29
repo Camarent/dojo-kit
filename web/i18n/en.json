@@ -252,6 +252,7 @@
   "sync.step.local-error": "saving failed in this browser",
   "sync.step.write-error": "write error",
   "sync.step.ok": "working",
+  "sync.step.signed-out": "signed out, sign in to save progress to the server",
   "session.crash.title": "The screen failed to draw",
   "session.crash.body": "Your progress so far is saved. Continue to resume the session from the current question.",
   "session.crash.continue": "Continue",
