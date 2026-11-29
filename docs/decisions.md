@@ -29,7 +29,7 @@ Existing seam before phase 02: `web/storage.js` (loader and `DojoStorage` export
 
 Gaps found: optional members (`cancelRetry`, `setWithRetry`, `readRemote`) were not checked, so a wrong type failed late in the store. No contract test covered the interface, and the built-in adapters had no shared test.
 
-What task-3 changed: `web/ext/registry.js` validates the full interface at registration (optional members must be functions when set). The built-in artifact and local adapters run through `runContract` (`web/tests/storage-provider-contract.test.js`). `adapters.js`, `connect.js` and `storage.js` are unchanged. The provider section is in `docs/modules/web.md`.
+What the provider change did: `web/ext/registry.js` validates the full interface at registration (optional members must be functions when set). The built-in artifact and local adapters run through `runContract` (`web/tests/storage-provider-contract.test.js`). `adapters.js`, `connect.js` and `storage.js` are unchanged. The provider section is in `docs/modules/web.md`.
 
 ## Migration verdict for phase 02: no migration needed
 
