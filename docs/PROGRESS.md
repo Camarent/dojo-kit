@@ -10,7 +10,7 @@ The progress document is the learner's state for one course. The web app stores 
 
 ### HTTP storage
 
-- Alternative cloud provider: `web/storage/http.js` (`DojoHttpStorage.create({apiBase, sessionUrl})`) talks to the learn-platform progress API instead of the artifact database. It is registered by the host, not by the bundle.
+- Alternative cloud provider: `web/storage/http.js` (`DojoHttpStorage.create({apiBase, sessionUrl})`) talks to a host HTTP API instead of the artifact database. It is registered by the host, not by the bundle.
 - Doc path: `{apiBase}/{course}/docs/{key}`. Part docs use the same split as above: the part key is `<key>.partN`, k = 1..64 (`web/storage/parts.js`); part keys count toward the 128-character key limit (`KEY_MAX_LENGTH` in `web/storage/http.js`).
 - Reads: GET returns the doc body with ETag `"v<N>"`. A missing doc returns body null and ETag `"v0"` (`web/tests/storage-fake-http-api.js`).
 - Writes: PUT with `If-Match: "v<N>"` (the version the writer read; `v0` creates). A stale version gets 412 and maps to `{kind:'refused', code:'conflict'}`.

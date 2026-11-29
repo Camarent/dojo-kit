@@ -68,6 +68,6 @@ Loading route: `web/storage/http.js` is a bundled web script, listed in `web/bun
 
 Error mapping: statuses 400, 404, 413 and 428 map to `{code:'unavailable', detail}`, because the server rejected the request as malformed (`DETAIL_STATUSES` in `web/storage/http.js`). 412 maps to `{kind:'refused', code:'conflict'}`. 401 maps to `{kind:'absent', step:'signed-out', loginUrl}`.
 
-Wire format fix (task-3 review): the ETag and `If-Match` values are the quoted form `"v<N>"`, as the learn-platform API expects. The first version sent them unquoted; the task-3 review flagged it, and the fake API tests were corrected to the quoted form in commit `9080b54`.
+Wire format: the ETag and `If-Match` values are the quoted form `"v<N>"`, as the host HTTP API expects.
 
-Handoff: the glue plugin lives in the learn-platform repo (`server/learn/static/glue.js` there), not in this repo. It is copied into place by the learn-platform sync script. The glue file is outside this repo, so this repo's tests only cover the fake API (`web/tests/storage-fake-http-api.js`).
+Handoff: the host script lives outside this repo. This repo's tests cover only the fake API (`web/tests/storage-fake-http-api.js`).

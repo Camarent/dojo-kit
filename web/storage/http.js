@@ -1,5 +1,5 @@
 /*
- * storage/http.js — HTTP progress storage provider for learn-platform.
+ * storage/http.js — HTTP progress storage provider for a host HTTP API.
  * DojoHttpStorage.create({apiBase, sessionUrl, fetch?, currentPath?}) -> {name, openRef, loginUrl}.
  * Bundled, not self-registering: the host calls create and passes the provider on.
  * Writes always send If-Match with the version the writer read (never a bare PUT).
@@ -13,7 +13,7 @@
   var CSRF_REFETCHES = 1;
   /** Per-request timeout: AbortSignal.timeout, so the provider starts no timer of its own. */
   var REQUEST_TIMEOUT_MS = 15000;
-  /** Longest doc key the server accepts (learn-platform DOC_KEY_PATTERN); part keys count too. */
+  /** Longest doc key the server accepts (host API DOC_KEY_PATTERN); part keys count too. */
   var KEY_MAX_LENGTH = 128;
   var LOGIN_PATH = '/auth/login';
   var RETURN_PARAM = 'return_to';
