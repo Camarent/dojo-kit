@@ -83,6 +83,7 @@ The progress document is read and written through one storage provider. The prov
 - UI reporting: the provider does not touch the UI. Failures reach the store as warnings (`s.warn`, see `web/storage/warn.js`).
 - Fake provider (tests): `web/tests/storage-fake-provider.js` (`createFakeProvider`), in-memory, with `injectError` and `absent` controls.
 - Contract test: `web/tests/storage-provider-contract.test.js` (`runContract`). It runs the fake provider, the HTTP provider (`web/storage/http.js` over `web/tests/storage-fake-http-api.js`, error injection off) and both built-in adapters; built-ins skip the conflict case (artifact) and the error and absent cases (local). The retry and fatal cases exercise `adapters.dbAdapter`, not the provider. Any new provider must pass all cases its capabilities cover.
+- HTTP provider: `web/storage/http.js` exposes `DojoHttpStorage.create({apiBase, sessionUrl, fetch?, currentPath?})` -> `{name, openRef, loginUrl}`. It is bundled (`web/bundle.json`, after `parts.js`) and not self-registering: the host calls `create` and passes the provider to `DojoExt.registerStorage`. Error mapping: 400, 404, 413 and 428 -> `{code:'unavailable', detail}`; 412 -> `{kind:'refused', code:'conflict'}`; 401 -> `{kind:'absent', step:'signed-out', loginUrl}`. Doc path and wire format: `docs/PROGRESS.md` (HTTP storage). Decision record: `docs/decisions.md` (HTTP storage provider).
 
 ## Key files
 - `web/boot.js` - startup sequence; the only place that reads `__DOJO_WASM__`, `__DOJO_I18N__`.

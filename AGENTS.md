@@ -97,6 +97,8 @@ This validates (errors refuse the build; add `--strict` to refuse on warnings), 
 Publishing needs an assistant that can publish Claude artifacts (Claude Code with the Artifact tool, or the `make-trainer` skill). Publish `dist/<course-id>/index.html` as the page and `data/content.json` as a supporting file at the same relative path, with capabilities `{"db":{},"user":{}}`. The page loads `data/content.json` itself. Publish privately (the default) and give the user the link. If your tool cannot publish artifacts, stop after the build, tell the user exactly where `dist/<course-id>/` is, and say they need to publish it with Claude Code.
 Progress is saved in the viewer's artifact database (and in the browser as a fallback). To ship new content later, publish to the SAME artifact URL; a new artifact starts with empty progress. The Settings screen of the app has a progress export (copy the text) as a backup.
 
+**Publish to learn-platform (optional, only when the user runs their own learn-platform).** The build output is the same. The glue plugin `server/learn/static/glue.js` (in the learn-platform repo, not this one) registers `DojoHttpStorage` (`web/storage/http.js`) as the storage provider; the learn-platform sync script copies it into place. The default target stays the Claude artifact above: do not switch targets unless the user asks. No extra build flags are needed.
+
 ## 8. Update an existing course
 Add items with `./dojo add` (new ids are assigned for you), or retire items. Never reorder or renumber. Run validate, lock, build, and republish to the same URL. Tell the user that wording changes keep progress and type/answer changes do not (they should be new ids).
 
