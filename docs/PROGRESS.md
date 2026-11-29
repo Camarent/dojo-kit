@@ -8,6 +8,15 @@ The progress document is the learner's state for one course. The web app stores 
 - Cloud: doc path `data/users/<uid>/progress-<courseId>` (`web/storage/adapters.js`).
 - Cloud part docs: `<main path>.part<k>`, k = 1..64 (`web/storage/parts.js`).
 
+### HTTP storage
+
+- Alternative cloud provider: `web/storage/http.js` (`DojoHttpStorage.create({apiBase, sessionUrl})`) talks to a host HTTP API instead of the artifact database. It is registered by the host, not by the bundle.
+- Doc path: `{apiBase}/{course}/docs/{key}`. Part docs use the same split as above: the part key is `<key>.partN`, k = 1..64 (`web/storage/parts.js`); part keys count toward the 128-character key limit (`KEY_MAX_LENGTH` in `web/storage/http.js`).
+- Reads: GET returns the doc body with ETag `"v<N>"`. A missing doc returns body null and ETag `"v0"` (`web/tests/storage-fake-http-api.js`).
+- Writes: PUT with `If-Match: "v<N>"` (the version the writer read; `v0` creates). A stale version gets 412 and maps to `{kind:'refused', code:'conflict'}`.
+- Sessions: a 401 means signed out (`{kind:'absent', step:'signed-out', loginUrl}`). A 403 refetches the CSRF token once per write, then fails.
+- Error mapping: 400, 404, 413 and 428 map to `{code:'unavailable', detail}` (detail = the server `error` string when present); other failures follow the seam rules in `docs/modules/web.md`.
+
 ## Size limit and part split
 
 - A cloud doc may hold at most 120000 UTF-8 bytes of compact JSON (`CLOUD_DOC_BUDGET_BYTES` in `web/storage/parts.js`).

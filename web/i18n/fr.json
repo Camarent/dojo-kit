@@ -249,6 +249,7 @@
   "sync.step.local-error": "échec de l'enregistrement dans ce navigateur",
   "sync.step.write-error": "erreur d'écriture",
   "sync.step.ok": "fonctionne",
+  "sync.step.signed-out": "déconnecté, connectez-vous pour enregistrer la progression sur le serveur",
   "session.crash.title": "L'écran n'a pas pu s'afficher",
   "session.crash.body": "Votre progression jusqu'ici est enregistrée. Continuez pour reprendre la session à la question en cours.",
   "session.crash.continue": "Continuer",
