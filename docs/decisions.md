@@ -17,7 +17,7 @@ The expected values are the learner's stored `m0` and `s0`, and the load path dr
 
 Proposed fix for phase 02: add a failing test first that loads a minimal synthetic doc with `migrated["n5-units-2"]` set and a record with `m0` and `s0` through the store load and asserts `m0` and `s0` are unchanged. Find the step that rewrites the record, then fix it at that step. Do not loosen the three assertions above; they stay as written.
 
-## grammar-862 fix (phase 02, task-1)
+## grammar-862 fix
 
 Step changed: `migrate_progress` (`crates/dojo-core/src/migrate.rs`). `m0` and `s0` now always come from the successor's own record (absent when it has none) and are never taken from a retired predecessor. The supersedes fold no longer drops them.
 
@@ -33,11 +33,11 @@ What the provider change did: `web/ext/registry.js` validates the full interface
 
 ## Migration verdict for phase 02: no migration needed
 
-Reason: no stored shape changed. Task-1 changed only the fold logic in `migrate_progress` (which fields are copied from which record). Task-3 changed only registration checks. The progress doc stays `v:1`, the localStorage key is unchanged, and item ids are unchanged. Existing stored docs need no conversion, and the grammar-862 fix applies on the next load.
+Reason: no stored shape changed. The fix changed only the fold logic in `migrate_progress` (which fields are copied from which record), plus registration checks. The progress doc stays `v:1`, the localStorage key is unchanged, and item ids are unchanged. Existing stored docs need no conversion, and the grammar-862 fix applies on the next load.
 
 ## Stale docs/tests fixed in phase 01
 
-- None from task-2 (`stale-notes.md` says `none`).
+- No stale notes were carried over from the earlier work.
 
 ## Topic stats export
 

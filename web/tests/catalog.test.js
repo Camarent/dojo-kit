@@ -117,7 +117,7 @@ test('listening entry without clip or speech lines shows the answer and no play 
   assert.strictEqual(H.find(c.cat.view(), 'detail-play'), null);
 });
 
-// Class hooks the task-1 CSS targets (.catalog-btn, .catalog-prompt, .catalog-state, .catalog-mastery).
+// Class hooks the catalog CSS targets (.catalog-btn, .catalog-prompt, .catalog-state, .catalog-mastery).
 test('topic row keeps the prompt, state and mastery classes the catalogue CSS targets', async () => {
   const c = await open([gap('a', 'u1')]);
   const v = c.cat.view();
