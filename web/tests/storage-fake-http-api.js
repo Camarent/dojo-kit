@@ -1,6 +1,6 @@
 'use strict';
 /*
- * In-memory fake of the learn-platform progress API, for tests of the HTTP storage provider.
+ * In-memory fake of the host HTTP API, for tests of the HTTP storage provider.
  * createFakeApi(opts) -> { fetch, inject(kind, n), calls, setSession(signedIn) }
  *   opts.course    course id in the URL (default 'course')
  *   opts.apiBase   API prefix (default '/api')

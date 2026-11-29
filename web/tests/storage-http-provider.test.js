@@ -11,7 +11,7 @@ const KEY = 'progress';
 const LOGIN = '/auth/login?return_to=';
 
 /*
- * Harness over the fake learn-platform API. Every request is logged in h.calls. failNext(h, method, status, body)
+ * Harness over the fake host HTTP API. Every request is logged in h.calls. failNext(h, method, status, body)
  * and networkFail(h, method) answer the next request with that method instead of the fake (the fake has no 500,
  * no 401-on-write injection and no per-method filter), so each HTTP status row is exact.
  */

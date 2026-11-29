@@ -154,7 +154,7 @@ runContract('fake provider', (opts) => {
 runContract('built-in artifact', artifactProvider, { conflicts: false });
 runContract('built-in local', localProvider, { conflicts: false, errors: false, absent: false });
 
-/* HTTP provider over the fake learn-platform API; opts.absent signs the fake out. No error injection:
+/* HTTP provider over the fake host HTTP API; opts.absent signs the fake out. No error injection:
  * a revoked or unavailable retry has no HTTP form here (retry coverage is in the HTTP extra tests). */
 function httpProvider(opts) {
   const api = createFakeApi({ course: COURSE, apiBase: '/api', sessionUrl: '/api/session' });
