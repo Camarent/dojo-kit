@@ -90,7 +90,7 @@ function createFakeApi(opts) {
     const d = doc(key);
     if (Number(m[1]) !== d.version) return reply(412, { error: 'conflict', current_version: d.version });
     let parsed;
-    try { parsed = JSON.parse(body); } catch (e) { return reply(400, { error: 'bad-body' }); }
+    try { parsed = JSON.parse(body); } catch { return reply(400, { error: 'bad-body' }); }
     d.body = parsed;
     d.version += 1;
     return reply(200, { version: d.version }, { etag: 'v' + d.version });
