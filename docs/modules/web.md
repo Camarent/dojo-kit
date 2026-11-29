@@ -78,7 +78,7 @@ The progress document is read and written through one storage provider. The prov
 - Load: `ref.get() -> Promise<snap>`, `snap = { exists, version, data() }`. The built-in adapter's `readRemote(snap, partSnaps)` builds the document from the parts; a provider does not supply it.
 - Save: `ref.set(body, expect?)`. `expect` is the version the writer read. The built-in adapter's `setWithRetry(r, body, owner)` and `cancelRetry` are not provider members.
 - Version and conflict rule: a write based on a stale version is rejected with `{kind:'refused', code:'conflict'}`. The writer must read again and retry on its own.
-- Errors and offline: `{code:'unavailable'}` is retried by `adapters.setWithRetry`, then saves. Any other error is not retried and reaches the caller. A missing capability makes `openRef` reject with `{kind:'absent'}`.
+- Errors and offline: `{code:'unavailable'}` is retried by `adapters.setWithRetry`, then saves. Any other error is not retried and reaches the caller. A missing capability makes `openRef` reject with `{kind:'absent'}`. The HTTP provider's `detail` string is server text: render it as text, never as HTML.
 - Selection: one provider at a time. A second `registerStorage` call replaces the first and logs a warning.
 - UI reporting: the provider does not touch the UI. Failures reach the store as warnings (`s.warn`, see `web/storage/warn.js`).
 - Fake provider (tests): `web/tests/storage-fake-provider.js` (`createFakeProvider`), in-memory, with `injectError` and `absent` controls.

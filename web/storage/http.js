@@ -17,7 +17,7 @@
   var KEY_MAX_LENGTH = 128;
   var LOGIN_PATH = '/auth/login';
   var RETURN_PARAM = 'return_to';
-  /** Statuses that map to {code:'unavailable', detail}: the server rejected the request as malformed. */
+  /** Statuses that map to {code:'unavailable', detail}: the server rejected the request as malformed. `detail` is server text: show it as text only, never as HTML. */
   var DETAIL_STATUSES = [400, 404, 413, 428];
 
   function unavailable(detail) {

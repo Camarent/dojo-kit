@@ -1,5 +1,5 @@
 'use strict';
-// Arrow reach for every button group in .work/improvements-5/task-14-list.md.
+// Arrow reach for every button group in the app.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');

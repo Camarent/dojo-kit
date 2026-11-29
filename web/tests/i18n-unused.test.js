@@ -6,8 +6,8 @@ const path = require('path');
 
 const web = path.join(__dirname, '..');
 // Keys read only by course plugins (ctx.t); listed in the reference so courses can translate them.
-// session.field.* are added ahead of the field-result rendering (task-5), which must remove them from this list.
-// sync.step.* are added ahead of the sync status line (task-6); task-7 reads them via a 'sync.step.' + step prefix and must remove them from this list.
+// session.field.* are added ahead of the field-result rendering, which must remove them from this list.
+// sync.step.* are added ahead of the sync status line; the code that renders it reads them via a 'sync.step.' + step prefix and must remove them from this list.
 const PLUGIN_KEYS = new Set([
   'session.field.right', 'session.field.wrong',
   'sync.step.no-claude', 'sync.step.no-use', 'sync.step.db-null', 'sync.step.user-null', 'sync.step.no-uid',
