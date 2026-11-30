@@ -110,7 +110,7 @@
             headers: { 'Content-Type': 'application/json', 'If-Match': '"v' + expected + '"', 'X-CSRF-Token': tok },
             body: text
           }).then(function (r) {
-            if (r.res.ok) return;
+            if (r.res.ok) return r.body && Number.isInteger(r.body.version) ? r.body.version : expected + 1;
             if (r.res.status === 403 && refetchesLeft > 0) { csrf = null; return attempt(refetchesLeft - 1); }
             throw httpError(r);
           });
@@ -119,15 +119,30 @@
       return attempt(CSRF_REFETCHES);
     }
 
+    /* The store subscribes to every ref (the artifact database pushes changes). HTTP has no push: the
+       subscription is a no-op that returns an unsubscribe function. A change made on another device is
+       found on the next load, and a stale write is refused with 412 (conflict). */
+    function noPush() { return function () {}; }
+
     function docRef(courseId, key) {
       // A key over the limit (a part key too, key.partN) is never sent: the server would answer 404.
       if (key.length > KEY_MAX_LENGTH) {
         var fail = function () { return Promise.reject(unavailable('key-too-long')); };
-        return { get: fail, set: fail };
+        return { get: fail, set: fail, onSnapshot: noPush };
       }
+      // The store calls set(body) without a version, so the ref keeps the version it last read or wrote.
+      // A doc never read through this ref is written as v0 (create): the server refuses with 412 if it exists.
+      var known = 0;
       return {
-        get: function () { return getDoc(courseId, key); },
-        set: function (body, expected) { return putDoc(courseId, key, body, expected); }
+        get: function () {
+          return getDoc(courseId, key).then(function (snap) { known = snap.version; return snap; });
+        },
+        set: function (body, expected) {
+          return putDoc(courseId, key, body, expected === undefined ? known : expected).then(function (version) {
+            known = version;
+          });
+        },
+        onSnapshot: noPush
       };
     }
 
@@ -139,12 +154,13 @@
         if (!partRefs[k]) partRefs[k] = docRef(courseId, parts.partPath(key, k));
         return partRefs[k];
       }
-      return getDoc(courseId, key).then(function (snap) {
+      var ref = docRef(courseId, key);
+      return ref.get().then(function (snap) {
         var n = snap.exists ? parts.partCount(snap.data()) : 0;
         var reads = [];
         for (var k = 1; k <= n; k++) reads.push(partRef(k).get());
         return Promise.all(reads).then(function (partSnaps) {
-          return { ref: docRef(courseId, key), snap: snap, partRef: partRef, partSnaps: partSnaps };
+          return { ref: ref, snap: snap, partRef: partRef, partSnaps: partSnaps };
         });
       });
     }
