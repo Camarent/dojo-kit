@@ -165,6 +165,7 @@ if [ "$MODE" = premerge ]; then
 fi
 
 if [ "$MODE" != smoke ]; then
+    step "scripts/check-links.sh" bash scripts/check-links.sh
     step "scripts/build-wasm.sh" scripts/build-wasm.sh
     run_unit_tests
 fi

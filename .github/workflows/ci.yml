@@ -36,6 +36,13 @@ jobs:
       - run: npm run audit:js
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: bash scripts/validate-examples.sh
+      - name: Read pinned lychee version
+        id: lychee
+        run: echo "version=$(bash scripts/check-links.sh --print-version)" >> "$GITHUB_OUTPUT"
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: lychee@${{ steps.lychee.outputs.version }}
+      - run: bash scripts/check-links.sh
       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-llvm-cov

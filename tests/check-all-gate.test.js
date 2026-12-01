@@ -18,6 +18,7 @@ function makeFixture(root) {
   };
   write('scripts/check-all.sh', SCRIPT, 0o755);
   write('scripts/tmp-leak-check.sh', GUARD, 0o755);
+  write('scripts/check-links.sh', '#!/usr/bin/env bash\nexit 0\n', 0o755);
   write('scripts/build-wasm.sh', '#!/usr/bin/env bash\nexit 0\n', 0o755);
   write('tests/wasm-smoke.js', '');
   write('tests/gen-vectors.js', '');

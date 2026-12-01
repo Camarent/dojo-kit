@@ -19,6 +19,7 @@ function run(args, courses) {
   };
   try {
     write('scripts/check-all.sh', SCRIPT, 0o755);
+    write('scripts/check-links.sh', OK, 0o755);
     write('scripts/build-wasm.sh', OK, 0o755);
     write('scripts/tmp-leak-check.sh', '#!/usr/bin/env bash\nshift\n"$@"\n', 0o755);
     write('scripts/course-test.sh',
