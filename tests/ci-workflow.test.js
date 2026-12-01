@@ -86,12 +86,23 @@ test('ci.sh runs the CI commands in the expected order', () => {
     'npm run lint',
     'npm run audit:js',
     'cargo clippy --workspace --all-targets -- -D warnings',
+    'bash scripts/check-rustdoc.sh',
     'bash scripts/validate-examples.sh',
     'npm test',
     'cargo audit',
     'cargo deny check',
     'cargo machete',
   ]);
+});
+
+test('ci.yml and check-all.sh both run the rustdoc broken-link gate', () => {
+  const lines = CI_YML.split('\n').map((l) => l.trim());
+  assert.ok(lines.includes('- run: bash scripts/check-rustdoc.sh'), 'ci.yml must run scripts/check-rustdoc.sh');
+  const checkAll = fs.readFileSync(path.join(REPO, 'scripts', 'check-all.sh'), 'utf8');
+  assert.ok(
+    checkAll.includes('step "bash scripts/check-rustdoc.sh" bash scripts/check-rustdoc.sh'),
+    'check-all.sh must run scripts/check-rustdoc.sh',
+  );
 });
 
 test('mutation: dropping a step from a copy of ci.yml is caught', () => {

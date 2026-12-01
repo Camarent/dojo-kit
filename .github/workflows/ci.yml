@@ -35,6 +35,7 @@ jobs:
       - run: npm run lint
       - run: npm run audit:js
       - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: bash scripts/check-rustdoc.sh
       - run: bash scripts/validate-examples.sh
       - name: Read pinned lychee version
         id: lychee

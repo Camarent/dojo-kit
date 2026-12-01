@@ -25,6 +25,7 @@ function makeFixture(root, opts = {}) {
   write('tests/isolation-proof.sh', PROOF, 0o755);
   write('scripts/check-links.sh', '#!/usr/bin/env bash\n' + logLine('check-links') + 'exit 0\n', 0o755);
   write('scripts/build-wasm.sh', '#!/usr/bin/env bash\n' + logLine('build-wasm') + 'exit 0\n', 0o755);
+  write('scripts/check-rustdoc.sh', '#!/usr/bin/env bash\n' + logLine('check-rustdoc') + 'exit 0\n', 0o755);
   write('scripts/course-test.sh', '#!/usr/bin/env bash\n' + logLine('course-test $*') + 'exit 0\n', 0o755);
   write('tests/wasm-smoke.js', '');
   write('tests/gen-vectors.js', '');
