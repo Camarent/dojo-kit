@@ -7,6 +7,9 @@ edition = "2024"
 license = "MIT"
 version = "0.5.5"
 
+[workspace.lints.clippy]
+allow_attributes_without_reason = "deny"
+
 [profile.release]
 opt-level = "z"
 lto = true
