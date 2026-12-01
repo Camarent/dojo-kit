@@ -7,7 +7,7 @@
 use super::{Diagnostic, Severity};
 use crate::content::{Course, Item, ItemType};
 
-/// A validator extension. Object-safe: the validator holds `Box<dyn ValidatorModule>`.
+/// A validator extension. Object-safe: the validator holds [`ValidatorModule`].
 pub trait ValidatorModule {
     /// Stable module name, for diagnostics and tests.
     fn id(&self) -> &'static str;
