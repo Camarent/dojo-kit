@@ -15,13 +15,13 @@ Reference implementation of the progress document and SRS logic (taken from the 
 - `tools/fw-root.js` `frameworkRoot(startDir)` (`module.exports`) - returns the dojo-kit root: `DOJO_KIT_ROOT` if set (must contain `web/dojo-wasm.js`, else throws), otherwise the first ancestor of `startDir` containing `web/dojo-wasm.js`, else throws. Used by course tests that need the framework.
 - `tools/real-exports.js` (`module.exports`) - `findRealExports(course)` lists the owner's real progress exports (env `<COURSE>_REAL_EXPORT` with non-alphanumerics as `_` wins and yields only that file; else every `*.json` in `realExportsDir`, sorted by name; `[]` when none). `realExportsDir(course)` = `<main checkout>/workspace/progress/<course>`, falling back to legacy `workspace/<course>-progress` with a warning. `summarizeGate(results)` turns `[{file, exercised}]` into per-file lines and `{none, fail}`; `realGateStrict()` is true when `REAL_GATE_STRICT=1` (a gate with no export, or none exercising migration, must then fail). `mainCheckoutRoot()` resolves the non-worktree checkout.
 - `tools/reference/srs.js` exports only generic functions (no kanji or N5 helpers); pinned by `tests/reference-generic.test.js`.
-- `tools/jsonl.js` `writeJsonl(file, rows)` (`module.exports`, line 42) - overwrites `file` with one `JSON.stringify(row)` per line; no rows gives an empty file. Companions `readJson`, `readJsonl`.
-- `tools/review-audio.js` `buildReviewPage({ manifestPath, rows, base })` (line 64) returns the HTML of a self-contained audio review page; `esc` is also exported. CLI: `node tools/review-audio.js <manifest.json> <rows.json> <out.html>` (`main`, line 79). The page inlines `web/audio.js`, plays only through `DojoAudio.configure/play`, and its flag export is `{"v":1,"ids":[...]}`, the shape of `audio/blocklist.json`.
+- `tools/jsonl.js` `writeJsonl(file, rows)` (`module.exports`) - overwrites `file` with one `JSON.stringify(row)` per line; no rows gives an empty file. Companions `readJson`, `readJsonl`.
+- `tools/review-audio.js` `buildReviewPage({ manifestPath, rows, base })` returns the HTML of a self-contained audio review page; `esc` is also exported. CLI: `node tools/review-audio.js <manifest.json> <rows.json> <out.html>` (`main`). The page inlines `web/audio.js`, plays only through `DojoAudio.configure/play`, and its flag export is `{"v":1,"ids":[...]}`, the shape of `audio/blocklist.json`.
 
 ## Intake
 - No file in `tools/` implements intake. The `tools/` files are the frozen reference and the helpers listed above (`check-progress.js`, `fw-root.js`, `jsonl.js`, `real-exports.js`, `review-audio.js`, `reference/`).
 - Intake is the first step of building a course, described in `AGENTS.md` section 1 ("Intake (ask once, then decide)"). It is agent procedure, not code, so it lives outside `tools/`.
-- Course-building docs: `docs/AUTHORING.md` (field lists, existing-work check near line 44).
+- Course-building docs: `docs/AUTHORING.md` (field lists, existing-work check).
 
 ## Key files
 - `reference/progress.js` - progress sanitize, merge, stable JSON.

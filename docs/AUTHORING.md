@@ -110,12 +110,12 @@ Topics group items that teach one thing; each review session asks one item per t
 - `examOnly` (bool, default false): exam sections draw this unit's items first, fill up from shared units; training prefers shared items and uses these only if the queue would be empty (`crates/dojo-core/src/exam/`); see "Exams".
 
 Course-level counterparts and extras: `srs`, `srsByType` (per item type), `newOrder`, `learnedStage`, `types` (restrict item types), `introNew`, `dontKnow`, `allowOverride`, `normalize`, `speech`, `scripts`, `captions`, `ruby` (see "Question captions and ruby skip set").
-- `srs.ladder`: intervals in milliseconds by stage; at least 2 entries, first 0, non-negative, strictly increasing (`bad_ladder`). Default `[0, 86400000, 432000000, 864000000, 2592000000]` (0, 1d, 5d, 10d, 30d; `DEFAULT_LADDER`, `crates/dojo-core/src/srs/mod.rs:22`). Leave it alone unless the user asks (e.g. an exam date soon).
+- `srs.ladder`: intervals in milliseconds by stage; at least 2 entries, first 0, non-negative, strictly increasing (`bad_ladder`). Default `[0, 86400000, 432000000, 864000000, 2592000000]` (0, 1d, 5d, 10d, 30d; `DEFAULT_LADDER`, `crates/dojo-core/src/srs/mod.rs`). Leave it alone unless the user asks (e.g. an exam date soon).
 - `srs.dropOnWrong`: stages lost on a wrong answer, integer 0-10, default 1.
 - `srs.jumpTo`: integer 2..=top stage of the ladder. A correct answer on an item at stage 1 that is due goes to this stage instead of stage 2. Absent: +1 stage.
 - `srs.wrongFloor`: integer 1..=top stage of the ladder. A wrong answer on an item that was ever learned cannot drop below this stage. Absent: stage 1.
 - `jumpTo` and `wrongFloor` are not allowed in `srsByType` (`scope_by_type`); set them on the course `srs` or a unit `srs`. Out of range: `bad_jump` / `bad_floor`.
-- `learnedStage` (integer >= 1): stage at which an item counts as learned; default 4 in the web app (`web/session/util.js:137`, `DEFAULT_LEARNED_STAGE`), capped by the length of the unit's ladder.
+- `learnedStage` (integer >= 1): stage at which an item counts as learned; default 4 in the web app (`web/session/util.js`, `DEFAULT_LEARNED_STAGE`), capped by the length of the unit's ladder.
 
 ## Placement test
 Course-level `placement`: `{"perUnit": 5, "mode": "check"}`. `perUnit` = items sampled per unit (default 5, minimum 1). `mode` defaults to `check` (cards skipped, types mixed, units interleaved); the web app also has a `self` mode. Exclude units with unit-level `placement:false`.
@@ -162,7 +162,7 @@ Course tests that need the framework find it with `tools/fw-root.js`; set `DOJO_
 - Ruby checks (`dojo validate`, `modules/ja/rust/src/ruby.rs`; warnings; answer ruby_missing is an error):
   - `drillTags` / `drillUnits` (lists): items with any of those tags, or in those units, are reading drills. They are exempt from both ruby checks (the headword stays bare, ruby would give away the answer).
   - `checkQuestions: true` (opt-in, default off; needs `"markup": "ruby"` and `skip` or `skipTag`): checks question prompt and options against the skip set. `ruby_on_skip_kanji`: ruby on a kanji the skip set already hides. `ruby_missing`: a kanji outside the skip set with no `{base|reading}`.
-  - `checkAnswers: true` (opt-in, default off; same needs as `checkQuestions`): also checks gap `answers` and `retry`, cloze blank alternatives and choice/multi options. A missing ruby in an answer is an error `ruby_missing` (`modules/ja/rust/src/ruby.rs:164`), not a warning.
+  - `checkAnswers: true` (opt-in, default off; same needs as `checkQuestions`): also checks gap `answers` and `retry`, cloze blank alternatives and choice/multi options. A missing ruby in an answer is an error `ruby_missing` (`modules/ja/rust/src/ruby.rs`), not a warning.
   ```json
   "ruby": { "skipTag": "core", "skipKey": "meta.kanji" }
   ```

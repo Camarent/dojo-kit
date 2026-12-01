@@ -53,7 +53,7 @@ Source: the kanji unit file of the audit (`answer-block-audit.md`, type inventor
 | Item type | Shape | Question part | Submit | Extra part |
 |---|---|---|---|---|
 | choice | 4 options | option buttons, stacked vertically on narrow screens | none; tapping an option grades it | none |
-| choice | with speak | same as choice, 4 options; speak is not read by the choice renderer (`web/types/choice.js:36-46`) | none | none |
+| choice | with speak | same as choice, 4 options; speak is not read by the choice renderer (`web/types/choice.js`) | none | none |
 | gap | one accepted answer | single-line text input | submit button | none |
 | gap | several accepted answers | single-line text input | submit button | shows the accepted list |
 | cloze | one blank | single-line text input inline with the sentence | submit button | none |
@@ -80,7 +80,7 @@ After an answer is submitted, the question part becomes read-only. A caption dir
 
 Status: the caption is not implemented. No `Answered` string in `web/ui/answer-block.js` or `web/i18n/*.json`; cloze shows `q.cloze.locked` ("not checked", exam only), per `docs/modules/web.md`.
 
-Note: "locked" is not used for this state. It names the cloze part `{locked: string}` (fixed text shown, not typed; `crates/dojo-core/src/content/item.rs:219`), a different concept. This section names the caption "locked" only as the read-only state of the question part.
+Note: "locked" is not used for this state. It names the cloze part `{locked: string}` (fixed text shown, not typed; `crates/dojo-core/src/content/item.rs`), a different concept. This section names the caption "locked" only as the read-only state of the question part.
 
 ## Spacing
 
@@ -94,7 +94,7 @@ Proposed, not from the audit: none of the rules below appear in `answer-block-au
 
 ## Mobile first
 
-Status: not met by `modules/ja/web/ja.css`, which uses only `max-width` media queries (lines 5, 8; desktop-first).
+Status: not met by `modules/ja/web/ja.css`, which uses only `max-width` media queries (desktop-first).
 
 - Single column. No side-by-side layout below the tablet width.
 - Long options wrap; they do not truncate.
@@ -107,35 +107,35 @@ Source of truth: the code cites below. Each rule names the file that enforces it
 
 Text wrapping:
 
-- Kana and kanji words never break inside the word. Ruby (`<ruby>`, `<rt>`) uses `white-space: nowrap`: `web/styles/app.css:391-392`, and in the detail table `web/styles/app.css:410`.
-- Question, option and feedback text wrap between words only (`word-break: keep-all`): `web/styles/answer-block.css:9`, `web/styles/types-cloze.css:2`, `web/styles/types-order.css:14,23`.
-- A table wider than the viewport scrolls inside its wrapper (`overflow-x: auto`); its ruby cells stay nowrap: `web/styles/app.css:377`, `web/styles/app.css:410`.
+- Kana and kanji words never break inside the word. Ruby (`<ruby>`, `<rt>`) uses `white-space: nowrap`, also in the detail table: `web/styles/app.css`.
+- Question, option and feedback text wrap between words only (`word-break: keep-all`): `web/styles/answer-block.css`, `web/styles/types-cloze.css`, `web/styles/types-order.css`.
+- A table wider than the viewport scrolls inside its wrapper (`overflow-x: auto`); its ruby cells stay nowrap: `web/styles/app.css`.
 
 Buttons at 390x844:
 
-- The submit control spans the full block width on narrow screens: `web/styles/answer-block.css:7`.
-- "Не знаю" (`session.dontKnow`) and "Далее" (`session.next`) are never clipped; the rows wrap and their buttons use `overflow: visible; max-width: 100%`: `web/styles/app.css:395-396`. Below the tablet width each button takes the full row: `web/styles/app.css:398`. Sources: `web/ui/session-feedback.js:98`, `web/ui/session-panels.js:81`.
+- The submit control spans the full block width on narrow screens: `web/styles/answer-block.css`.
+- "Не знаю" (`session.dontKnow`) and "Далее" (`session.next`) are never clipped; the rows wrap and their buttons use `overflow: visible; max-width: 100%`. Below the tablet width each button takes the full row: `web/styles/app.css`. Sources: `web/ui/session-feedback.js`, `web/ui/session-panels.js`.
 
-Wrong-answer feedback, in DOM order (`web/ui/session-feedback.js:201-213`):
+Wrong-answer feedback, in DOM order (`web/ui/session-feedback.js`):
 
 1. Verdict and the correct answer, labelled.
-2. Explanation card (`feedback-card`): a wrong answer with an explanation or detail wraps it in a card with `max-height: 40vh` and `overflow-y: auto`: `web/styles/app.css:367`.
-3. "Далее" in the action row. The row is `position: sticky; bottom: 0`: `web/styles/app.css:368`.
+2. Explanation card (`feedback-card`): a wrong answer with an explanation or detail wraps it in a card with `max-height: 40vh` and `overflow-y: auto`: `web/styles/app.css`.
+3. "Далее" in the action row. The row is `position: sticky; bottom: 0`: `web/styles/app.css`.
 
 Choice options after grading:
 
-- An option the learner did not choose is never marked wrong: it has no state class, or `right` when it is the correct one (non-exam only): `web/types/choice.js:21-26`.
-- In exam mode only the chosen option gets `picked`; no option gets `right` or `wrong`: `web/types/choice.js:23`.
+- An option the learner did not choose is never marked wrong: it has no state class, or `right` when it is the correct one (non-exam only): `web/types/choice.js`.
+- In exam mode only the chosen option gets `picked`; no option gets `right` or `wrong`: `web/types/choice.js`.
 
 Empty submit (text input):
 
-- An empty or whitespace submit is not graded. It shows the inline line `session.emptyAnswer` (`web/types/gap.js:28`). Keys in `web/i18n/en.json:159`, `web/i18n/ru.json:171`, `web/i18n/fr.json:127`, `web/i18n/ja.json:127`.
+- An empty or whitespace submit is not graded. It shows the inline line `session.emptyAnswer` (`web/types/gap.js`). Keys in `web/i18n/en.json`, `web/i18n/ru.json`, `web/i18n/fr.json`, `web/i18n/ja.json`.
 - The language files share one key set: a key added to `web/i18n/en.json` (e.g. `sync.step.signed-out`, a storage status line outside this block) must also exist in `ru`, `fr` and `ja`.
 
 Partial verdict (cloze):
 
-- A result with some blanks right and some wrong is `partial`. The verdict text is `session.partial` instead of the wrong text: `web/types/cloze.js:145`, `web/types/cloze.js:179`. Scoring: `CONTRACT.md` "Partial verdict".
-- Each blank gets a mark with an `aria-label`, so the mark is not colour only: `web/types/cloze.js:37-43`. In a partial result the label is `session.field.right` / `session.field.wrong`; otherwise `q.result.blankRight` / `q.result.blankWrong`. All-right and none-right results keep their current text.
+- A result with some blanks right and some wrong is `partial`. The verdict text is `session.partial` instead of the wrong text: `web/types/cloze.js`. Scoring: `CONTRACT.md` "Partial verdict".
+- Each blank gets a mark with an `aria-label`, so the mark is not colour only: `web/types/cloze.js`. In a partial result the label is `session.field.right` / `session.field.wrong`; otherwise `q.result.blankRight` / `q.result.blankWrong`. All-right and none-right results keep their current text.
 
 ## Out of scope
 
