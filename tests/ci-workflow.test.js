@@ -88,6 +88,7 @@ test('ci.sh runs the CI commands in the expected order', () => {
     'cargo clippy --workspace --all-targets -- -D warnings',
     'bash scripts/check-rustdoc.sh',
     'bash scripts/validate-examples.sh',
+    'bash scripts/check-links.sh',
     'npm test',
     'cargo audit',
     'cargo deny check',

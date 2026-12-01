@@ -21,6 +21,7 @@ step npm run audit:js
 step cargo clippy --workspace --all-targets -- -D warnings
 step bash scripts/check-rustdoc.sh
 step bash scripts/validate-examples.sh
+step bash scripts/check-links.sh
 step npm test
 step cargo audit
 step cargo deny check
