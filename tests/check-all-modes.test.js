@@ -23,7 +23,9 @@ function makeFixture(root, opts = {}) {
   write('scripts/check-all.sh', SCRIPT, 0o755);
   write('scripts/tmp-leak-check.sh', GUARD, 0o755);
   write('tests/isolation-proof.sh', PROOF, 0o755);
+  write('scripts/check-links.sh', '#!/usr/bin/env bash\n' + logLine('check-links') + 'exit 0\n', 0o755);
   write('scripts/build-wasm.sh', '#!/usr/bin/env bash\n' + logLine('build-wasm') + 'exit 0\n', 0o755);
+  write('scripts/check-rustdoc.sh', '#!/usr/bin/env bash\n' + logLine('check-rustdoc') + 'exit 0\n', 0o755);
   write('scripts/course-test.sh', '#!/usr/bin/env bash\n' + logLine('course-test $*') + 'exit 0\n', 0o755);
   write('tests/wasm-smoke.js', '');
   write('tests/gen-vectors.js', '');
@@ -63,6 +65,7 @@ test('no mode flag runs the full chain: build, cargo, node, wasm-smoke, vectors,
   const r = runCheckAll([]);
   assert.strictEqual(r.status, 0, r.out);
   assert.match(r.out, /CHECK-ALL OK/);
+  assert.match(r.ran, /^check-links$/m);
   assert.match(r.ran, /^build-wasm$/m);
   assert.match(r.ran, /^cargo test --workspace$/m);
   assert.match(r.ran, /^node --test /m);

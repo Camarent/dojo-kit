@@ -67,6 +67,18 @@ test('ci.yml covers every ci.sh step on Node 24', () => {
   assert.deepStrictEqual(checkCi(CI_YML, CI_SH), []);
 });
 
+test('ci.yml runs the link check and installs the lychee version pinned in its script', () => {
+  const lines = CI_YML.split('\n').map((l) => l.trim());
+  assert.ok(lines.includes('- run: bash scripts/check-links.sh'), 'check job must run scripts/check-links.sh');
+  assert.ok(
+    lines.includes('run: echo "version=$(bash scripts/check-links.sh --print-version)" >> "$GITHUB_OUTPUT"'),
+    'lychee version must be read from scripts/check-links.sh',
+  );
+  assert.ok(lines.includes('tool: lychee@${{ steps.lychee.outputs.version }}'), 'lychee must install the read version');
+  assert.doesNotMatch(CI_YML, /lychee@\d/, 'lychee version must not be repeated in ci.yml');
+  assert.match(fs.readFileSync(path.join(REPO, 'scripts', 'check-links.sh'), 'utf8'), /^LYCHEE_VERSION="\d+\.\d+\.\d+"$/m);
+});
+
 test('ci.sh runs the CI commands in the expected order', () => {
   assert.deepStrictEqual(shSteps(CI_SH), [
     'bash scripts/build-wasm.sh',
@@ -74,12 +86,24 @@ test('ci.sh runs the CI commands in the expected order', () => {
     'npm run lint',
     'npm run audit:js',
     'cargo clippy --workspace --all-targets -- -D warnings',
+    'bash scripts/check-rustdoc.sh',
     'bash scripts/validate-examples.sh',
+    'bash scripts/check-links.sh',
     'npm test',
     'cargo audit',
     'cargo deny check',
     'cargo machete',
   ]);
+});
+
+test('ci.yml and check-all.sh both run the rustdoc broken-link gate', () => {
+  const lines = CI_YML.split('\n').map((l) => l.trim());
+  assert.ok(lines.includes('- run: bash scripts/check-rustdoc.sh'), 'ci.yml must run scripts/check-rustdoc.sh');
+  const checkAll = fs.readFileSync(path.join(REPO, 'scripts', 'check-all.sh'), 'utf8');
+  assert.ok(
+    checkAll.includes('step "bash scripts/check-rustdoc.sh" bash scripts/check-rustdoc.sh'),
+    'check-all.sh must run scripts/check-rustdoc.sh',
+  );
 });
 
 test('mutation: dropping a step from a copy of ci.yml is caught', () => {

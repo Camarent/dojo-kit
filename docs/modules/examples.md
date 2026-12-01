@@ -12,7 +12,7 @@ Small courses and one plugin that show the course format. Not shipped in builds.
 - `examples/demo/course.json` - minimal course (geography and math units, incl. an `examOnly` unit).
 - `examples/listening/course.json` - one-unit listening course ("Count the beeps") with audio stimuli from `make-audio.js`.
 - `examples/showcase/course.json` - course (shapes and numbers units) that the CLI test `crates/dojo-cli/tests/showcase.rs` builds and validates.
-- The ja-readings plugin moved to `modules/ja/examples/ja-readings/` (see `docs/modules/modules.md`); it is no longer in this folder.
+- The ja-readings plugin lives in `modules/ja/examples/ja-readings/` (see `docs/modules/modules.md`), not in this folder.
 
 ## Invariants and gotchas
 - Plugin paths in a course must stay inside the course folder (see `README.md` of the plugin and CONTRACT.md section 4).

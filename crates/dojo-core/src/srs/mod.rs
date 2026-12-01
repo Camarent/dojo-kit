@@ -23,10 +23,10 @@ pub const DEFAULT_LADDER: [i64; 5] = [0, DAY, 5 * DAY, 10 * DAY, 30 * DAY];
 
 
 /// Stages lost on a wrong answer when the API gets no explicit drop (keeps golden vectors).
-/// Used by `apply_answer` and `apply_practice` when called without an explicit drop parameter.
+/// Used by [`apply_answer`] and [`apply_practice`] when called without an explicit drop parameter.
 pub const LEGACY_VECTOR_DROP: i64 = 2;
 /// Stages lost on a wrong answer for a course that does not set `dropOnWrong` (UI default).
-/// Used by `drop_for_unit_json` and `unit_config` as the final fallback.
+/// Used by [`drop_for_unit_json`] and [`unit_config`] as the final fallback.
 pub const COURSE_DEFAULT_DROP: i64 = 1;
 
 pub fn int_field(rec: Option<&Value>, key: &str) -> i64 {
@@ -41,7 +41,7 @@ fn record_fields(rec: Option<&Value>) -> Map<String, Value> {
     rec.and_then(Value::as_object).cloned().unwrap_or_default()
 }
 
-/// Grades one answer and returns a new record: correct moves up a stage, wrong drops `LEGACY_VECTOR_DROP`
+/// Grades one answer and returns a new record: correct moves up a stage, wrong drops [`LEGACY_VECTOR_DROP`]
 /// (never below 1 for an item that was ever learned). `due = now + ladder[stage]`.
 pub fn apply_answer(rec: Option<&Value>, correct: bool, now: i64, ladder: &[i64]) -> Value {
     apply_answer_drop(rec, correct, now, ladder, LEGACY_VECTOR_DROP)
@@ -65,12 +65,12 @@ impl AnswerRules {
     }
 }
 
-/// Like `apply_answer`, but a wrong answer drops `drop` stages.
+/// Like [`apply_answer`], but a wrong answer drops `drop` stages.
 pub fn apply_answer_drop(rec: Option<&Value>, correct: bool, now: i64, ladder: &[i64], drop: i64) -> Value {
     apply_answer_rules(rec, correct, now, ladder, AnswerRules::with_drop(drop))
 }
 
-/// Like `apply_answer_drop`, plus the `jump_to` and `wrong_floor` rules from `rules`.
+/// Like [`apply_answer_drop`], plus the `jump_to` and `wrong_floor` rules from `rules`.
 pub fn apply_answer_rules(rec: Option<&Value>, correct: bool, now: i64, ladder: &[i64], rules: AnswerRules) -> Value {
     let stage = int_field(rec, "s");
     let next = if correct {
@@ -93,17 +93,17 @@ pub fn apply_answer_rules(rec: Option<&Value>, correct: bool, now: i64, ladder: 
     Value::Object(out)
 }
 
-/// Like `apply_answer`, but a correct answer to a started, not yet due record only adds to `ok` and sets `last`.
+/// Like [`apply_answer`], but a correct answer to a started, not yet due record only adds to `ok` and sets `last`.
 pub fn apply_practice(rec: Option<&Value>, correct: bool, now: i64, ladder: &[i64]) -> Value {
     apply_practice_drop(rec, correct, now, ladder, LEGACY_VECTOR_DROP)
 }
 
-/// Like `apply_practice`, but a wrong answer drops `drop` stages.
+/// Like [`apply_practice`], but a wrong answer drops `drop` stages.
 pub fn apply_practice_drop(rec: Option<&Value>, correct: bool, now: i64, ladder: &[i64], drop: i64) -> Value {
     apply_practice_rules(rec, correct, now, ladder, AnswerRules::with_drop(drop))
 }
 
-/// Like `apply_practice_drop`, with the rules of `apply_answer_rules` on the graded branch.
+/// Like [`apply_practice_drop`], with the rules of [`apply_answer_rules`] on the graded branch.
 pub fn apply_practice_rules(rec: Option<&Value>, correct: bool, now: i64, ladder: &[i64], rules: AnswerRules) -> Value {
     let not_due = rec
         .and_then(|r| r.get("due"))

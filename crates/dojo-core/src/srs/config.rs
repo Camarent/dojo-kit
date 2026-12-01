@@ -18,7 +18,7 @@ fn json_ladder(srs: Option<&Value>) -> Option<Vec<i64>> {
 }
 
 /// Same as `ladder_for_unit`, reading the course as raw JSON.
-/// Resolution order: unit ladder > course srsByType[item_type] > course srs.ladder > default.
+/// Resolution order: unit ladder > course srsByType\[item_type\] > course srs.ladder > default.
 pub fn ladder_for_unit_json(course: &Value, unit_id: &str, item_type: Option<&str>) -> Vec<i64> {
     let unit_srs = course
         .get("units")
@@ -44,7 +44,7 @@ fn json_drop(srs: Option<&Value>) -> Option<i64> {
     srs?.get("dropOnWrong")?.as_i64().filter(|d| (0..=10).contains(d))
 }
 
-/// Stages lost on a wrong answer. Resolution order: unit > course srsByType[item_type] > course srs > 1.
+/// Stages lost on a wrong answer. Resolution order: unit > course srsByType\[item_type\] > course srs > 1.
 pub fn drop_for_unit_json(course: &Value, unit_id: &str, item_type: Option<&str>) -> i64 {
     let unit_srs = course
         .get("units")

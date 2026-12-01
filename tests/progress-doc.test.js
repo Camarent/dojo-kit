@@ -22,10 +22,11 @@ function docKeys(text) {
   return keys;
 }
 
-// Code files cited in backticks by the doc (paths under CODE_PREFIXES).
+// Code files cited by the doc, in backticks or as markdown link targets (paths under CODE_PREFIXES).
 function citedFiles(text) {
   const files = new Set();
-  for (const m of text.matchAll(/`([^`\s]+)`/g)) {
+  const refs = [...text.matchAll(/`([^`\s]+)`/g), ...text.matchAll(/\]\(([^)\s]+)\)/g)];
+  for (const m of refs) {
     if (CODE_PREFIXES.some((p) => m[1].startsWith(p))) files.add(m[1]);
   }
   return [...files];
@@ -49,6 +50,11 @@ test('PROGRESS.md lists top-level and item keys and cites code files', () => {
   assert.ok(docKeys(text).length >= 17, 'key sections list the expected keys');
   assert.ok(citedFiles(text).length >= 5, 'doc cites code files');
   assert.deepStrictEqual(missingKeys(text, ROOT), []);
+});
+
+test('citedFiles reads code paths from markdown link targets too', () => {
+  const fixture = 'See [storage](web/storage/index.js) and `web/migrate.js`, plus [docs](docs/x.md).';
+  assert.deepStrictEqual(citedFiles(fixture).sort(), ['web/migrate.js', 'web/storage/index.js']);
 });
 
 test('a key the code does not contain is reported (mutation)', () => {
