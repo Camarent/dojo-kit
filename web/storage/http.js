@@ -68,9 +68,13 @@
     function session() {
       return request(o.sessionUrl, { method: 'GET' }).then(function (r) {
         if (!r.res.ok) throw httpError(r);
-        if (!r.body || r.body.signedIn !== true) throw { kind: 'absent', step: 'signed-out', loginUrl: loginUrl() };
-        if (typeof r.body.csrfToken !== 'string') throw unavailable();
-        csrf = r.body.csrfToken;
+        /* learn-platform answers 200 {user, csrf_token} when signed in and 401 otherwise; the fake API uses
+           {signedIn, csrfToken}. Accept both spellings. */
+        var b = r.body;
+        var tok = b ? (typeof b.csrf_token === 'string' ? b.csrf_token : b.csrfToken) : undefined;
+        if (!b || (b.signedIn === false) || (b.signedIn !== true && !b.user)) throw { kind: 'absent', step: 'signed-out', loginUrl: loginUrl() };
+        if (typeof tok !== 'string') throw unavailable();
+        csrf = tok;
         return csrf;
       });
     }

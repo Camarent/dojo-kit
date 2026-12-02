@@ -203,3 +203,20 @@ nodeTest('http: setWithRetry retries an injected 503 on the http ref and then sa
   assert.deepStrictEqual(again.snap.data(), { v: 1, t: 9 });
   assert.strictEqual(countCalls(h, 'PUT'), 2);
 });
+
+nodeTest('http: learn-platform session shape {user, csrf_token} gives the CSRF token and the write succeeds', async () => {
+  const h = harness('/api');
+  const sent = [];
+  const fetch = (url, init) => {
+    if (String(url) === h.sessionUrl) return Promise.resolve(response(200, { user: { sub: 's' }, csrf_token: 'srv-tok' }));
+    if (init && init.method === 'PUT') {
+      sent.push(init.headers);
+      return Promise.resolve(response(200, { version: 1 }));
+    }
+    return h.fetch(url, init);
+  };
+  const provider = makeProvider(h, { fetch: fetch });
+  const opened = await provider.openRef({ courseId: COURSE, key: KEY });
+  await opened.ref.set({ a: 1 }, 0);
+  assert.strictEqual(sent[sent.length - 1]['X-CSRF-Token'], 'srv-tok');
+});
