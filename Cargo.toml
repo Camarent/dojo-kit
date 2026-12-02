@@ -5,7 +5,7 @@ members = ["crates/dojo-core", "crates/dojo-wasm", "crates/dojo-cli", "modules/r
 [workspace.package]
 edition = "2024"
 license = "MIT"
-version = "0.5.6"
+version = "0.5.7"
 
 [workspace.lints.clippy]
 allow_attributes_without_reason = "deny"

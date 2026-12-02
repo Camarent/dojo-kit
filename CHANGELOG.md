@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - test(guard): course-test fails on a stale wasm, tmp-leak check uses its own TMPDIR, tracked tests never read private course paths
 - feat(units): unit entity is a number range, aspect is direction
 
+## [0.5.7] - 2026-12-02
+
+- fix(storage): HTTP provider reads the learn-platform session shape
+
 ## [0.5.6] - 2026-12-01
 
 - docs: intent-only docs, link check, rustdoc gate, allow reasons
