@@ -83,11 +83,11 @@ test('build packs the archive, then smoke-builds the showcase from an empty unpa
   assert.doesNotMatch(BUILD, /--wasm|--web/);
 });
 
-test('publish creates the release only when gh release view fails, else uploads with --clobber', () => {
-  const view = PUBLISH.indexOf('if gh release view "$TAG"');
+test('publish waits for the release the pipeline creates, then uploads with --clobber and never creates it', () => {
+  const view = PUBLISH.indexOf('gh release view "$TAG"');
   const upload = PUBLISH.indexOf('gh release upload "$TAG" dist/* --clobber');
-  const create = PUBLISH.indexOf('gh release create "$TAG" dist/*');
-  assert.ok(view >= 0 && upload > view && create > upload);
+  assert.ok(view >= 0 && upload > view);
+  assert.doesNotMatch(PUBLISH, /gh release create/);
   assert.match(PUBLISH, /download-artifact@[0-9a-f]{40}/);
   assert.match(PUBLISH, /name: release\n {10}path: dist/);
 });
