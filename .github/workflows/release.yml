@@ -47,15 +47,16 @@ jobs:
         with:
           name: release
           path: dist
-      - name: Create the release, or upload to it when it exists
+      - name: Attach the files to the release the pipeline creates
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/* --clobber
-          else
-            gh release create "$TAG" dist/*
-          fi
+          # the pipeline pushes the tag, then creates the release page: wait up to 5 minutes for it
+          for _ in $(seq 30); do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            sleep 10
+          done
+          gh release upload "$TAG" dist/* --clobber
