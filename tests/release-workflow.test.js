@@ -9,6 +9,8 @@ const path = require('node:path');
 const REPO = path.join(__dirname, '..');
 const RELEASE_YML = fs.readFileSync(path.join(REPO, '.github', 'workflows', 'release.yml'), 'utf8');
 const PAGES_YML = fs.readFileSync(path.join(REPO, '.github', 'workflows', 'pages.yml'), 'utf8');
+const PACK_SH = fs.readFileSync(path.join(REPO, 'scripts', 'package-release-pack.sh'), 'utf8');
+const PACKAGE_SH = fs.readFileSync(path.join(REPO, 'scripts', 'package-release.sh'), 'utf8');
 
 // Trimmed lines of the workflow, in order.
 const lines = RELEASE_YML.split('\n').map((l) => l.trim());
@@ -94,4 +96,35 @@ test('publish waits for the release the pipeline creates, then uploads with --cl
 
 test('rust toolchain targets come from rust-toolchain.toml, not a targets input in release.yml', () => {
   assert.doesNotMatch(RELEASE_YML, /^\s*targets:/m);
+});
+
+test('tag filter is exactly v*, the pattern the generic release step tags with', () => {
+  const tagLines = lines.filter((l) => l.startsWith('tags:'));
+  assert.deepStrictEqual(tagLines, ["tags: ['v*']"]);
+});
+
+test('publish uploads every file in dist/ with --clobber, and build uploads dist/ as the artifact', () => {
+  assert.match(PUBLISH, /gh release upload "\$TAG" dist\/\* --clobber/);
+  assert.match(BUILD, /path: dist\/\n/);
+});
+
+test('pack script names the archive dojo-<tag>-linux-x86_64.tar.gz with a .sha256 beside it in the out dir', () => {
+  assert.match(PACK_SH, /NAME="dojo-\$\{TAG\}-linux-x86_64\.tar\.gz"/);
+  assert.match(PACK_SH, /gzip -n > "\$OUT\/\$NAME"/);
+  assert.match(PACK_SH, /sha256sum "\$NAME" > "\$NAME\.sha256"/);
+});
+
+test('package-release.sh hands the out dir from the build step to the pack script', () => {
+  assert.match(PACKAGE_SH, /exec "\$REPO_ROOT\/scripts\/package-release-pack\.sh" "\$TAG" "\$OUT" \\/);
+  assert.match(RELEASE_YML, /scripts\/package-release\.sh "\$GITHUB_REF_NAME" dist/);
+  assert.match(RELEASE_YML, /tar -xzf "dist\/dojo-\$\{GITHUB_REF_NAME\}-linux-x86_64\.tar\.gz"/);
+});
+
+test('no version-bump script exists and no workflow names one', () => {
+  const scripts = fs.readdirSync(path.join(REPO, 'scripts'));
+  assert.deepStrictEqual(scripts.filter((f) => /bump/i.test(f)), []);
+  const wfDir = path.join(REPO, '.github', 'workflows');
+  for (const wf of fs.readdirSync(wfDir)) {
+    assert.doesNotMatch(fs.readFileSync(path.join(wfDir, wf), 'utf8'), /bump/i, wf);
+  }
 });
