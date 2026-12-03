@@ -20,9 +20,9 @@ function parseToolchain() {
   return JSON.parse(run.stdout).toolchain;
 }
 
-test('rust-toolchain.toml pins channel 1.100.0 with the minimal profile', () => {
+test('rust-toolchain.toml pins channel 1.100.1 with the minimal profile', () => {
   const tc = parseToolchain();
-  assert.strictEqual(tc.channel, '1.100.0');
+  assert.strictEqual(tc.channel, '1.100.1');
   assert.strictEqual(tc.profile, 'minimal');
 });
 

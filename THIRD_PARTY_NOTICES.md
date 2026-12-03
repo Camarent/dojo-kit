@@ -54,13 +54,13 @@ The following Rust crates from crates.io are linked into the WASM binary:
 - **Homepage**: https://docs.rs/indexmap
 
 ### hashbrown
-- **Version**: 0.17.1
+- **Version**: 0.17.2
 - **License**: MIT OR Apache-2.0
 - **SPDX**: Apache-2.0
 - **Homepage**: https://docs.rs/hashbrown
 
 ### itoa
-- **Version**: 1.0.18
+- **Version**: 1.0.19
 - **License**: MIT OR Apache-2.0
 - **SPDX**: Apache-2.0
 - **Homepage**: https://docs.rs/itoa
