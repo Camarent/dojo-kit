@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- feat(web): account menu seam and button via DojoExt.registerAccount
 - fix(storage): HTTP provider reads the learn-platform session shape {user, csrf_token}; sync no longer falls back to local on first write
 - feat(cli): dojo build finds dojo.wasm and web/ next to the executable when run from an unpacked release; --wasm and --web flags still win
 - feat(topics): opt-in poolAspects, one item per topic x pooled aspect
