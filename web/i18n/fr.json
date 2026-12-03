@@ -429,5 +429,8 @@
   "catalog.state.learning": "En apprentissage",
   "catalog.state.due": "À réviser",
   "catalog.state.learned": "Acquis",
-  "session.fbLabel": "Décomposition"
+  "session.fbLabel": "Décomposition",
+  "account.menu": "Menu du compte",
+  "account.signOut": "Se déconnecter",
+  "account.signOutFailed": "Échec de la déconnexion. Réessayez."
 }

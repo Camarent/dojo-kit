@@ -5,8 +5,21 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-03
+
+### Added
+
+- mount AccountMenu in App.render via DojoExt.getAccount
+- AccountMenu button and dropdown with i18n and styles
+- add registerAccount and getAccount seam
+
+### Changed
+
+- document account seam, AccountMenu mount and account keys
+
 ## [Unreleased]
 
+- feat(web): account menu seam and button via DojoExt.registerAccount
 - fix(storage): HTTP provider reads the learn-platform session shape {user, csrf_token}; sync no longer falls back to local on first write
 - feat(cli): dojo build finds dojo.wasm and web/ next to the executable when run from an unpacked release; --wasm and --web flags still win
 - feat(topics): opt-in poolAspects, one item per topic x pooled aspect

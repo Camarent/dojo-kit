@@ -429,5 +429,8 @@
   "catalog.state.learning": "学習中",
   "catalog.state.due": "復習期限",
   "catalog.state.learned": "習得済み",
-  "session.fbLabel": "内訳"
+  "session.fbLabel": "内訳",
+  "account.menu": "アカウントメニュー",
+  "account.signOut": "サインアウト",
+  "account.signOutFailed": "サインアウトに失敗しました。もう一度お試しください。"
 }

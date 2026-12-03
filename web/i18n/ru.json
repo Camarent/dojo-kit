@@ -474,5 +474,8 @@
   "catalog.state.learning": "Изучается",
   "catalog.state.due": "Пора повторить",
   "catalog.state.learned": "Выучена",
-  "session.fbLabel": "Разбор"
+  "session.fbLabel": "Разбор",
+  "account.menu": "Меню аккаунта",
+  "account.signOut": "Выйти",
+  "account.signOutFailed": "Не удалось выйти. Попробуйте ещё раз."
 }

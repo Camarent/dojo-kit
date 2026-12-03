@@ -19,6 +19,7 @@
 
   var CatalogScreen = DojoCatalog.CatalogScreen;
   var Home = (dep('DojoHome', './home.js')).Home;
+  var AccountMenu = (dep('DojoAccountMenu', './account-menu.js')).AccountMenu;
 
   var Dialog = DojoCommon.Dialog;
   var ProgressBar = DojoCommon.ProgressBar;
@@ -214,7 +215,11 @@
       var self = this;
       var common = { t: p.t, course: p.course, status: s.status, syncReason: s.syncReason, notice: s.notice, dojo: p.dojo, go: function (x) { self.go(x); } };
       var body = this.overlayBody(p, s, common) || (SCREENS[s.screen] || SCREENS.home)(self, p, s, common);
-      return html`<div class="app">${body}</div>`;
+      var account = DojoExt.getAccount ? DojoExt.getAccount() : null;
+      // Without an account the children stay exactly `body`, so the rendered tree is unchanged.
+      if (!account) return html`<div class="app">${body}</div>`;
+      var menu = html`<div class="app-account"><${AccountMenu} account=${account} t=${p.t} /></div>`;
+      return html`<div class="app">${[menu, body]}</div>`;
     }
   }
 

@@ -6,7 +6,7 @@
 
   var S = {
     markups: {}, active: null, scriptGuard: null, guard: null, detailFn: null, introFn: null, preTextFn: null, rankFn: null, feedbackRowsFn: null, storageProvider: null,
-    pluginSettings: {}, settingsAccessor: null, settingsBound: false
+    pluginSettings: {}, settingsAccessor: null, settingsBound: false, accountProvider: null
   };
 
   function warn(msg, e) {
@@ -105,6 +105,21 @@
   }
 
   function getStorageProvider() { return S.storageProvider; }
+
+  // Account provider: getUser and signOut functions; a second call replaces the first.
+  function checkAccount(account) {
+    if (!account || typeof account.getUser !== 'function' || typeof account.signOut !== 'function') {
+      throw new Error('DojoExt.registerAccount: account with getUser and signOut functions required');
+    }
+  }
+
+  function registerAccount(account) {
+    checkAccount(account);
+    if (S.accountProvider) warn('registerAccount: replacing the account provider already registered');
+    S.accountProvider = account;
+  }
+
+  function getAccount() { return S.accountProvider; }
 
   function checkSettingKey(key) {
     if (typeof key !== 'string' || key === '') throw new Error('DojoExt.registerSetting: key required');
@@ -227,6 +242,8 @@
     feedbackRows: feedbackRows, feedbackLabel: feedbackLabel,
     registerStorage: registerStorage,
     getStorageProvider: getStorageProvider,
+    registerAccount: registerAccount,
+    getAccount: getAccount,
     registerSetting: registerSetting,
     bindSettings: bindSettings,
     getSetting: getSetting,
