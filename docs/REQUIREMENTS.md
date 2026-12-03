@@ -1,8 +1,8 @@
 # Requirements
 
 Required to build and run the trainer (the `./dojo` wrapper checks for `cargo`; `scripts/build-wasm.sh` also uses `rustc`, `sed` and `perl`):
-- Rust toolchain via rustup (https://rustup.rs), edition 2024 so a recent stable (`Cargo.toml`), with the WASM target (Rust 1.85+ for edition 2024; pinned to 1.100.0 in `rust-toolchain.toml`). No `wasm-pack` or `npm` is used.
-- Node.js: not needed to author or build a course; used only for the web tests, the dev server (`node web/dev/serve.js`) and vectors (`tests/gen-vectors.js`). Node.js 24 or newer (engines in `package.json`; CI runs 24).
+- Rust toolchain via rustup (https://rustup.rs), edition 2024 so a recent stable (`Cargo.toml`), with the WASM target (Rust 1.85+ for edition 2024; pinned to 1.100.1 in `rust-toolchain.toml`). No `wasm-pack` or `npm` is used.
+- Node.js: not needed to author or build a course; used only for the web tests, the dev server (`node web/dev/serve.js`) and vectors (`tests/gen-vectors.js`). Node.js 26 or newer (engines in `package.json`; CI runs 26).
 
 For textbooks (`docs/FROM-TEXTBOOKS.md`; all optional, only needed for that route; the commands and package names below were not run or verified in this repo's environment, where none of them are installed):
 - `poppler-utils` (`pdftotext`, `pdfinfo`, `pdftoppm`) for PDFs.
