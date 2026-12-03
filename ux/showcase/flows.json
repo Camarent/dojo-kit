@@ -1,0 +1,24 @@
+[
+  {
+    "name": "account-menu",
+    "covers": ["web/ui/account-menu.js", "web/ui/app.js", "web/styles/app.css"],
+    "actions": [
+      {"eval": "window.__signOuts = 0; DojoExt.registerAccount({getUser: async () => ({displayName: 'Ada Lovelace', email: 'ada@example.org'}), signOut: async () => { window.__signOuts++; }})"},
+      {"wait": 300},
+      {"click": "[data-testid=account-menu-button]"},
+      {"wait": 200}
+    ]
+  },
+  {
+    "name": "account-menu-signout-failure",
+    "covers": ["web/ui/account-menu.js", "web/ui/app.js", "web/styles/app.css"],
+    "actions": [
+      {"eval": "DojoExt.registerAccount({getUser: async () => ({displayName: 'Ada Lovelace', email: 'ada@example.org'}), signOut: async () => { throw new Error('fail'); }})"},
+      {"wait": 300},
+      {"click": "[data-testid=account-menu-button]"},
+      {"wait": 200},
+      {"click": "[data-testid=account-menu-signout]"},
+      {"wait": 300}
+    ]
+  }
+]
