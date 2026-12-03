@@ -37,10 +37,10 @@
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "jscpd": "5.4.3",
-    "knip": "6.48.0",
+    "knip": "6.51.0",
     "madge": "8.0.0"
   },
   "overrides": {
-    "minimatch": "^11.0.1"
+    "minimatch": "^11.0.10"
   }
 }
