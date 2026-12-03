@@ -1,4 +1,4 @@
-// Mode flags of scripts/check-all.sh (--unit, --premerge, --smoke). Each test runs the script in a
+// Mode flags of scripts/check-all.sh (--unit, --smoke). Each test runs the script in a
 // stub repo whose steps log their name to ran.log, so the test sees which steps a mode runs.
 const { test } = require('node:test');
 const assert = require('node:assert');
@@ -10,7 +10,6 @@ const { spawnSync } = require('node:child_process');
 const REPO = path.join(__dirname, '..');
 const SCRIPT = fs.readFileSync(path.join(REPO, 'scripts', 'check-all.sh'));
 const GUARD = fs.readFileSync(path.join(REPO, 'scripts', 'tmp-leak-check.sh'));
-const PROOF = fs.readFileSync(path.join(REPO, 'tests', 'isolation-proof.sh'));
 
 // makeFixture(root, opts): stub repo in root. opts.nodeExit / opts.hooksExit make those stubs fail.
 function makeFixture(root, opts = {}) {
@@ -22,7 +21,6 @@ function makeFixture(root, opts = {}) {
   const logLine = (name) => `echo "${name}" >> ran.log\n`;
   write('scripts/check-all.sh', SCRIPT, 0o755);
   write('scripts/tmp-leak-check.sh', GUARD, 0o755);
-  write('tests/isolation-proof.sh', PROOF, 0o755);
   write('scripts/check-links.sh', '#!/usr/bin/env bash\n' + logLine('check-links') + 'exit 0\n', 0o755);
   write('scripts/build-wasm.sh', '#!/usr/bin/env bash\n' + logLine('build-wasm') + 'exit 0\n', 0o755);
   write('scripts/check-rustdoc.sh', '#!/usr/bin/env bash\n' + logLine('check-rustdoc') + 'exit 0\n', 0o755);
@@ -49,7 +47,6 @@ function runCheckAll(args, opts = {}) {
         PATH: path.join(root, 'bin') + path.delimiter + process.env.PATH,
         HOME: root,
         TMPDIR: path.join(root, 'tmp'),
-        ISOLATION_PROOF_DIR: path.join(root, 'proof'),
       },
       encoding: 'utf8',
     });
@@ -101,25 +98,6 @@ test('--smoke stops at the first red step and names it', () => {
   assert.doesNotMatch(r.ran, /course-test/);
 });
 
-test('--premerge runs only the isolation proof of --unit: two concurrent and two sequential runs', () => {
-  const r = runCheckAll(['--premerge']);
-  assert.strictEqual(r.status, 0, r.out);
-  assert.match(r.out, /copy 1 exit=0/);
-  assert.match(r.out, /copy 2 exit=0/);
-  assert.match(r.out, /seq 1 exit=0/);
-  assert.match(r.out, /seq 2 exit=0/);
-  assert.match(r.out, /CHECK-ALL OK/);
-  // Four nested --unit runs: each runs build-wasm once; no wasm-smoke, hooks or course steps.
-  assert.strictEqual(r.ran.split('\n').filter((l) => l === 'build-wasm').length, 4);
-  assert.doesNotMatch(r.ran, /wasm-smoke|hooks-test|course-test/);
-});
-
-test('--premerge fails when a unit run fails', () => {
-  const r = runCheckAll(['--premerge'], { nodeExit: 1 });
-  assert.strictEqual(r.status, 1, r.out);
-  assert.match(r.out, /CHECK-ALL FAILED at isolation-proof \(--premerge\)/);
-});
-
 test('mode flags cannot be combined: exit 2', () => {
   const r = runCheckAll(['--unit', '--smoke']);
   assert.strictEqual(r.status, 2, r.out);
@@ -128,7 +106,7 @@ test('mode flags cannot be combined: exit 2', () => {
 });
 
 test('the same mode flag twice is a combination too: exit 2', () => {
-  const r = runCheckAll(['--premerge', '--premerge']);
+  const r = runCheckAll(['--unit', '--unit']);
   assert.strictEqual(r.status, 2, r.out);
   assert.match(r.out, /mode flags cannot be combined/);
 });

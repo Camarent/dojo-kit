@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Whole framework check chain, run from the repo root. Stops at the first red step.
-# Usage: scripts/check-all.sh [--unit | --premerge | --smoke] [--with-course-gate] [--with-courses]
+# Usage: scripts/check-all.sh [--unit | --smoke] [--with-course-gate] [--with-courses]
 # Modes (no mode flag runs the full chain, which npm test runs):
 #   --unit      build-wasm, cargo test, node tests only.
-#   --premerge  isolation proof only: tests/isolation-proof.sh runs --unit twice concurrently and twice in sequence.
 #   --smoke     wasm-smoke, vectors drift, hooks-test, then course-test for every course dir with a course.json.
 #               Mode flags exclude each other: a combination exits 2.
 #   --with-course-gate  also run the course regression gate, default off. The gate script path
@@ -30,7 +29,7 @@ WITH_COURSES=0
 MODE_FLAG=""
 for arg in "$@"; do
     case "$arg" in
-        --unit|--premerge|--smoke)
+        --unit|--smoke)
             if [ -n "$MODE_FLAG" ]; then
                 echo "check-all: mode flags cannot be combined: $MODE_FLAG $arg" >&2
                 exit 2
@@ -157,12 +156,6 @@ run_unit_tests() {
         exit 1
     fi
 }
-
-if [ "$MODE" = premerge ]; then
-    step "isolation-proof (--premerge)" bash tests/isolation-proof.sh -- bash scripts/check-all.sh --unit
-    echo "CHECK-ALL OK"
-    exit 0
-fi
 
 if [ "$MODE" != smoke ]; then
     step "scripts/check-links.sh" bash scripts/check-links.sh
