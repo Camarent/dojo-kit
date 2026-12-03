@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- chore(deps): eslint 10.16.0, @eslint/js, globals 17.15.0, knip 6.51.0, minimatch override 11.0.10 (major 11 is the npm latest, dist-tag `latest`; no old major pinned)
+- chore(deps): Cargo.lock refreshed to latest compatible crates; THIRD_PARTY_NOTICES versions synced
+- chore(toolchain): Rust stable pinned to 1.100.1
+- chore(deps): Node engine floor raised to 26 (package.json, CI workflows, scripts/ci-local.sh); no old major pinned, all majors at latest
+- docs(deps): latest stable pins for Rust, Node LTS and core packages in docs/deps-latest-pins.md
 - feat(web): account menu seam and button via DojoExt.registerAccount
 - fix(storage): HTTP provider reads the learn-platform session shape {user, csrf_token}; sync no longer falls back to local on first write
 - feat(cli): dojo build finds dojo.wasm and web/ next to the executable when run from an unpacked release; --wasm and --web flags still win

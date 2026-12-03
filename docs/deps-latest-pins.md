@@ -17,6 +17,7 @@ Snapshot taken 2026-12-03. Each row names one source URL. Re-check before pinnin
 | knip | 6.51.0 | 6 | https://www.npmjs.com/package/knip |
 | madge | 8.0.0 | 8 | https://www.npmjs.com/package/madge |
 | jscpd | 5.4.3 | 5 | https://www.npmjs.com/package/jscpd |
+| minimatch | 11.0.10 | 11 | https://www.npmjs.com/package/minimatch |
 
 ## Rust crates
 
