@@ -16,6 +16,7 @@ dojo-kit is a public MIT framework for building exam or practice trainers from y
 - [examples](modules/examples.md) - sample courses.
 - [modules](modules/modules.md) - optional modules `ja` (ruby markup and checks, readings, kanji breakdown) and `ru` (validator words), module system (`modules/<id>/module.json`, `modules/registry`, validator trait, `module_missing`/`module_key_unlisted` rules), and the `modules/registry` crate.
 - [scripts](modules/scripts.md) - `scripts/build-wasm.sh`, check chain (`check-all.sh`), `ci.sh` (local CI mirror), `validate-examples.sh`, release archive (`package-release.sh`, `package-release-pack.sh`; layout in [README](../README.md#using-a-release)).
+- [release](release.md) - tag-triggered release workflow: archive build, smoke test, upload to the release page.
 - [workspace](modules/workspace.md) - gitignored folder for local courses.
 - `ux/<course>/` - UI flow files for a private course. It exists in the working tree, is git-excluded via `.git/info/exclude`, and is never committed; this doc does not describe its contents.
 - [answer block UX spec](ux-answer-block.md) - block order, answer shapes per item type, read-only caption after submit. Some rules are unconfirmed (marked in the spec).
