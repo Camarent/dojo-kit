@@ -8,9 +8,9 @@ version.workspace = true
 workspace = true
 
 [dependencies]
-dojo-core = { version = "0.5.6", path = "../../crates/dojo-core" }
-dojo-module-ja = { version = "0.5.6", path = "../ja/rust" }
-dojo-module-ru = { version = "0.5.6", path = "../ru/rust" }
+dojo-core = { version = "0.6.0", path = "../../crates/dojo-core" }
+dojo-module-ja = { version = "0.6.0", path = "../ja/rust" }
+dojo-module-ru = { version = "0.6.0", path = "../ru/rust" }
 
 [dev-dependencies]
 serde_json = { version = "1.0.154" }

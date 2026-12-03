@@ -8,7 +8,7 @@ version.workspace = true
 workspace = true
 
 [dependencies]
-dojo-core = { version = "0.5.6", path = "../dojo-core" }
+dojo-core = { version = "0.6.0", path = "../dojo-core" }
 
 [lib]
 crate-type = ["cdylib"]
