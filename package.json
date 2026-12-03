@@ -27,7 +27,6 @@
   "scripts": {
     "test": "bash scripts/check-all.sh",
     "test:unit": "bash scripts/check-all.sh --unit",
-    "test:premerge": "bash scripts/check-all.sh --premerge",
     "test:smoke": "bash scripts/check-all.sh --smoke",
     "test:final": "for f in workspace/*/tests/final-tests.txt; do [ -f \"$f\" ] || continue; bash scripts/course-test.sh \"${f%/tests/final-tests.txt}\" final || exit 1; done",
     "lint": "eslint .",
