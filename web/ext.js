@@ -137,6 +137,8 @@ function extRenderHooks(S, warn, runResets) {
   function registerFeedbackRows(fn, opts) { return registry.registerFeedbackRows(fn, opts); }
   function registerStorage(provider) { return registry.registerStorage(provider); }
   function getStorageProvider() { return registry.getStorageProvider(); }
+  function registerAccount(account) { return registry.registerAccount(account); }
+  function getAccount() { return registry.getAccount(); }
   function registerSetting(config) { return registry.registerSetting(config); }
   function bindSettings(fn) { return registry.bindSettings(fn); }
   function getSetting(key) { return registry.getSetting(key); }
@@ -154,6 +156,7 @@ function extRenderHooks(S, warn, runResets) {
     registerFeedbackRows: registerFeedbackRows, feedbackRows: function (item, ctx) { return registry.feedbackRows(item, ctx); },
     feedbackLabel: function () { return registry.feedbackLabel(); },
     registerStorage: registerStorage, getStorageProvider: getStorageProvider,
+    registerAccount: registerAccount, getAccount: getAccount,
     registerSetting: registerSetting, bindSettings: bindSettings, getSetting: getSetting,
     getRegisteredSettings: getRegisteredSettings, use: markup.use, useInputScript: useInputScript,
     text: markup.text, textAll: markup.textAll, plain: markup.plain, beforeSubmit: hooks.beforeSubmit,
