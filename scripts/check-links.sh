@@ -7,7 +7,7 @@
 # Exit: 0 every link resolves, 1 a link or anchor is broken.
 set -euo pipefail
 
-LYCHEE_VERSION="0.22.0"
+LYCHEE_VERSION="0.24.2"
 
 FW_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 

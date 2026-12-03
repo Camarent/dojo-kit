@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Optional wrapper: refuse to run unless the local Node is >= 24 (the CI floor), then run scripts/ci.sh.
+# Optional wrapper: refuse to run unless the local Node is >= 26 (the CI floor), then run scripts/ci.sh.
 # Usage: scripts/ci-local.sh [ci.sh args...]
 set -euo pipefail
 
@@ -11,8 +11,8 @@ if ! command -v node >/dev/null 2>&1; then
 fi
 
 major="$(node -p 'process.versions.node.split(".")[0]')"
-if [ "$major" -lt 24 ]; then
-    echo "ci-local: node $major is below the CI floor 24" >&2
+if [ "$major" -lt 26 ]; then
+    echo "ci-local: node $major is below the CI floor 26" >&2
     exit 2
 fi
 

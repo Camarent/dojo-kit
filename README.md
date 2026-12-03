@@ -78,7 +78,7 @@ Prebuilt archives need no Rust toolchain. Each release on GitHub ships `dojo-<ta
 
 ## Requirements
 
-Rust toolchain and Node.js 24 or newer; full list in [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
+Rust toolchain and Node.js 26 or newer; full list in [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
 
 ## Use it with an AI assistant
 
