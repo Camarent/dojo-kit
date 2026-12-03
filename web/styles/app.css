@@ -425,3 +425,5 @@ ruby { display: ruby; }
 .account-menu-name { font-weight: 600; overflow-wrap: anywhere; }
 .account-menu-email { color: var(--fg-muted); overflow-wrap: anywhere; }
 .account-menu-error { margin: 0; font-weight: 600; }
+/* Account bar: in flow above the screen body, button on the inline-end edge. */
+.app-account { display: flex; justify-content: flex-end; margin-block-end: var(--space-3); }
