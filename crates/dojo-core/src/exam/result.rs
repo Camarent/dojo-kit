@@ -72,6 +72,8 @@ pub struct ResultItem {
 }
 
 /// Everything `build_exam_result` needs to score an attempt.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ResultInput {
     pub course: CourseRef,
     pub exam_id: String,

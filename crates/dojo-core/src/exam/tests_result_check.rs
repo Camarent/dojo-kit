@@ -1,6 +1,6 @@
 use super::*;
-use crate::content::{parse_items, PassMode};
-use crate::exam::{build_exam_result, CourseRef, ResultInput, ResultItem};
+use crate::content::PassMode;
+use crate::exam::{build_exam_result, parse_check_items, CourseRef, ResultInput, ResultItem};
 
 const COURSE: &str = r#"{"id":"c","title":"C","uiLanguage":"en","version":"1.0","units":[{"id":"u","title":"U"}],"exams":[{"id":"e1","passMark":0.5,"sections":[{"title":"S1","count":2}]}]}"#;
 
@@ -9,8 +9,8 @@ const ITEM_LINES: [&str; 2] = [
     r#"{"type":"choice","id":"q2","unit":"u","prompt":"Pick","options":["a","b"],"answer":0,"tags":["vocab"]}"#,
 ];
 
-fn course_items() -> Vec<Item> {
-    parse_items(&ITEM_LINES.join("\n")).items.into_iter().map(|(_, item)| item).collect()
+fn course_items() -> Vec<CheckItem> {
+    parse_check_items(&ITEM_LINES.join("\n"))
 }
 
 /// A valid result: q1 answered right, q2 wrong, so raw 1 of 2 and a pass at mark 0.5.
@@ -60,6 +60,16 @@ fn unknown_exam_is_reported() -> Result<(), String> {
     let mut result = valid_result()?;
     result.exam_id = "nope".to_string();
     let diagnostics = check_exam_result(&result, COURSE, &course_items());
+    assert_eq!(codes(&diagnostics), vec![EXAM_UNKNOWN], "{diagnostics:?}");
+    Ok(())
+}
+
+#[test]
+fn wrong_typed_pass_mark_is_exam_unknown() -> Result<(), String> {
+    let course = COURSE.replace(r#""passMark":0.5"#, r#""passMark":"0.5""#);
+    assert_ne!(course, COURSE);
+    let result = valid_result()?;
+    let diagnostics = check_exam_result(&result, &course, &course_items());
     assert_eq!(codes(&diagnostics), vec![EXAM_UNKNOWN], "{diagnostics:?}");
     Ok(())
 }
