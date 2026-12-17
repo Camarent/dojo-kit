@@ -11,8 +11,14 @@ pub fn resolve_mode(pass: Option<&PassRule>, has_scoring: bool) -> PassMode {
     pass.and_then(|p| p.mode).unwrap_or(if has_scoring { PassMode::Points } else { PassMode::Percent })
 }
 
+mod result;
 mod sample;
 mod score;
+
+pub use result::{
+    build_exam_result, to_json, CourseRef, ExamResult, ResultInput, ResultItem, ResultScore, EXAM_RESULT_KIND,
+    EXAM_RESULT_VERSION, NOTE_MAX_CHARS,
+};
 
 pub use sample::{sample, Candidate, Sample, SectionRange, Shortage};
 pub use score::{compute_parts, score, score_with_parts, PartResult, PartsInput, Score};
