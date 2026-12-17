@@ -59,10 +59,14 @@
     return out;
   }
 
+  // Returns the sample result with its seed: the plan keeps the seed for the exam result record.
   function examQueue(ctx, exam) {
     var candidates = ctx.fn.activeItems().filter(function (it) { return SELF_RATED.indexOf(it.type) < 0; })
       .map(function (it) { return { id: it.id, unit: it.unit, tags: it.tags || [], type: it.type, stimulus: it.stimulus || null, examOnly: ctx.fn.unitIsExamOnly(it.unit) }; });
-    return ctx.dojo.call('sample', { candidates: candidates, sections: exam.sections || [], seed: String(ctx.now()) });
+    var seed = String(ctx.now());
+    var sampled = ctx.dojo.call('sample', { candidates: candidates, sections: exam.sections || [], seed: seed });
+    sampled.seed = seed;
+    return sampled;
   }
 
   function releaseLock(holder) {
@@ -131,7 +135,7 @@
   function freshPlan(ctx, opts) {
     var exam = opts.exam;
     var sampled = examQueue(ctx, exam);
-    var plan = { ids: sampled.ids, exam: exam, sections: sampled.sections || [], training: !!opts.training };
+    var plan = { ids: sampled.ids, exam: exam, sections: sampled.sections || [], training: !!opts.training, seed: sampled.seed };
     setExamId(plan, opts, exam);
     if (sampled.short.length) plan.warnings = sampled.short;
     if (!plan.training) setDeadline(ctx, plan, exam);

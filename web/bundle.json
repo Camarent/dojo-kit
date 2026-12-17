@@ -26,6 +26,7 @@
     "session/grade-writes.js",
     "session/grade.js",
     "session/exam-run.js",
+    "session/exam-result.js",
     "session/run-view.js",
     "session/run-parts.js",
     "session/run.js",
