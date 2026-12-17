@@ -46,13 +46,17 @@ pub(crate) fn print_text(diags: &[Diagnostic]) {
 }
 
 pub(crate) fn print_json(diags: &[Diagnostic]) {
+    println!("{}", diagnostics_json(diags));
+}
+
+/// The `--json` report shape shared with `exam-result`: `ok`, counts and the diagnostic list.
+pub(crate) fn diagnostics_json(diags: &[Diagnostic]) -> serde_json::Value {
     let errors = count(diags, Severity::Error);
     let list: Vec<_> = diags
         .iter()
         .map(|d| json!({"severity": d.severity.as_str(), "code": d.code, "file": d.file, "line": d.line, "message": d.message}))
         .collect();
-    let out = json!({"ok": errors == 0, "errors": errors, "warnings": count(diags, Severity::Warning), "diagnostics": list});
-    println!("{out}");
+    json!({"ok": errors == 0, "errors": errors, "warnings": count(diags, Severity::Warning), "diagnostics": list})
 }
 
 

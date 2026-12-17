@@ -1,0 +1,47 @@
+{
+  "v": 1,
+  "kind": "exam-result",
+  "course": {
+    "id": "demo"
+  },
+  "examId": "default",
+  "takenAt": "2026-12-01T10:00:00Z",
+  "seed": "42",
+  "score": {
+    "raw": 3,
+    "total": 4,
+    "fraction": 0.75,
+    "pass": true,
+    "passMark": 0.7
+  },
+  "items": [
+    {
+      "id": "geo-1",
+      "tags": [
+        "capitals"
+      ],
+      "correct": true
+    },
+    {
+      "id": "geo-2",
+      "tags": [
+        "capitals"
+      ],
+      "correct": true
+    },
+    {
+      "id": "geo-3",
+      "tags": [
+        "oceans"
+      ],
+      "correct": false
+    },
+    {
+      "id": "math-1",
+      "tags": [
+        "arithmetic"
+      ],
+      "correct": true
+    }
+  ]
+}
