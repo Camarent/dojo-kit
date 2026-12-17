@@ -1,0 +1,9 @@
+[project]
+name = "dojo-kit-gate-env"
+version = "0.0.0"
+description = "Gate environment for the pipeline preflight; dojo-kit itself is Rust and JavaScript"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
