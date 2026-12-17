@@ -462,8 +462,9 @@ cd "$scratch"
 # Test 16: staged file with fake GitHub token is refused by the gitleaks scan
 echo "Test 16: staged file with fake GitHub token is refused"
 new_repo
-# Generate exactly 36 alphanumeric characters for a realistic GitHub token
-fake_token=$(printf 'ghp_%s' "$(tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c36)")
+# Fixed 36-char high-entropy body (random bodies sometimes fell under the gitleaks entropy floor).
+# Built from two parts so this file itself does not match the token rule.
+fake_token="ghp_aB3dE9fG2hJ5kL8mN1""pQ4rS7tU0vW6xY2zC4"
 echo "token: $fake_token" > secret.txt
 git add secret.txt
 if out=$(git commit --quiet --message "chore(test): add secret" --author="Test <Camarent@users.noreply.github.com>" 2>&1); then
