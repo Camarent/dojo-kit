@@ -106,6 +106,7 @@ input[type=checkbox] { min-width: 24px; min-height: 24px; }
 [data-testid="practice"] .chip.on::before { content: "\2713"; margin-right: var(--space-1); }
 .setup-actions .btn { flex: 1; }
 .results-actions { flex-direction: column; align-items: stretch; }
+.exam-result-actions { margin-top: var(--space-2); flex-wrap: wrap; }
 .stepper { display: inline-flex; align-items: center; gap: var(--space-3); }
 .stepper-value { min-width: 3ch; text-align: center; font-size: var(--fs-lg); font-weight: 700; font-variant-numeric: tabular-nums; }
 
