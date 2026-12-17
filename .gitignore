@@ -36,3 +36,4 @@ web/*.wasm
 /target
 *[Pp]rogress*.json
 coverage/
+.venv/
