@@ -12,8 +12,11 @@ pub fn resolve_mode(pass: Option<&PassRule>, has_scoring: bool) -> PassMode {
 }
 
 mod result;
+mod result_check;
 mod sample;
 mod score;
+
+pub use result_check::check_exam_result;
 
 pub use result::{
     build_exam_result, to_json, CourseRef, ExamResult, ResultInput, ResultItem, ResultScore, EXAM_RESULT_KIND,
