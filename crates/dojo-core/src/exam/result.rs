@@ -21,6 +21,7 @@ pub struct ExamResult {
     /// Layout version, see `EXAM_RESULT_VERSION`.
     pub v: i64,
     /// Record kind, see `EXAM_RESULT_KIND`.
+    #[schemars(extend("enum" = ["exam-result"]))]
     pub kind: String,
     /// Course the exam belongs to.
     pub course: CourseRef,

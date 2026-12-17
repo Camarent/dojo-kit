@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExamResult",
+  "description": "Stored record of one finished exam attempt.",
+  "type": "object",
+  "properties": {
+    "v": {
+      "description": "Layout version, see `EXAM_RESULT_VERSION`.",
+      "type": "integer",
+      "format": "int64"
+    },
+    "kind": {
+      "description": "Record kind, see `EXAM_RESULT_KIND`.",
+      "type": "string",
+      "enum": [
+        "exam-result"
+      ]
+    },
+    "course": {
+      "description": "Course the exam belongs to.",
+      "$ref": "#/$defs/CourseRef"
+    },
+    "examId": {
+      "description": "Exam id.",
+      "type": "string"
+    },
+    "takenAt": {
+      "description": "Time the attempt was finished (ISO 8601, UTC, ends with `Z`).",
+      "type": "string"
+    },
+    "seed": {
+      "description": "Decimal string of the u64 sampler seed.",
+      "type": "string"
+    },
+    "score": {
+      "description": "Score of the attempt.",
+      "$ref": "#/$defs/ResultScore"
+    },
+    "items": {
+      "description": "One entry per sampled item, in sample order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ResultItem"
+      }
+    },
+    "note": {
+      "description": "Free text from the learner, at most `NOTE_MAX_CHARS` characters.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "kind",
+    "course",
+    "examId",
+    "takenAt",
+    "seed",
+    "score",
+    "items"
+  ],
+  "$defs": {
+    "CourseRef": {
+      "description": "Course reference of an exam result.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ]
+    },
+    "ResultScore": {
+      "description": "Score of an exam result: the `Score` fields plus the pass rule that was applied.",
+      "type": "object",
+      "properties": {
+        "raw": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "fraction": {
+          "type": "number",
+          "format": "double"
+        },
+        "pass": {
+          "type": "boolean"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PartResult"
+          }
+        },
+        "totalPoints": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "estimate": {
+          "type": "boolean"
+        },
+        "passMark": {
+          "type": "number",
+          "format": "double"
+        },
+        "passPoints": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64"
+        }
+      },
+      "required": [
+        "raw",
+        "total",
+        "fraction",
+        "pass",
+        "passMark"
+      ]
+    },
+    "PartResult": {
+      "description": "One part's scored result.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "raw": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "total": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0
+        },
+        "points": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "pass": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "raw",
+        "total",
+        "points",
+        "pass"
+      ]
+    },
+    "ResultItem": {
+      "description": "One sampled item of an exam result.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "correct": {
+          "type": "boolean"
+        },
+        "ms": {
+          "description": "Response time in milliseconds, when measured.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint64",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tags",
+        "correct"
+      ]
+    }
+  }
+}

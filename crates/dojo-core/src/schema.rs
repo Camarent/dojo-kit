@@ -18,6 +18,11 @@ pub fn topic_stats_schema() -> Value {
     to_value(&schemars::schema_for!(crate::topic_stats::TopicStats))
 }
 
+/// JSON Schema (draft 2020-12) for `exam-result.json`.
+pub fn exam_result_schema() -> Value {
+    to_value(&schemars::schema_for!(crate::exam::ExamResult))
+}
+
 /// JSON Schema (draft 2020-12) for one content JSONL line.
 pub fn item_schema() -> Value {
     to_value(&schemars::schema_for!(Item))
