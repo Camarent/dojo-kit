@@ -116,6 +116,7 @@ fn make_course_with_audio(manifest_path: &str) -> Course {
         id: "test".to_string(),
         title: "Test".to_string(),
         ui_language: "en".to_string(),
+        version: None,
         content_language: None,
         units: vec![make_unit()],
         types: None,

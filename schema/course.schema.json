@@ -13,6 +13,13 @@
     "uiLanguage": {
       "type": "string"
     },
+    "version": {
+      "description": "Course content version, free text. Absent = no version declared.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "contentLanguage": {
       "type": [
         "string",
