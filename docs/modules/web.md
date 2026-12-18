@@ -205,6 +205,11 @@ The progress document is read and written through one storage provider. The prov
 - Practice setup: buttons sit in `setup-actions` (`web/ui/placement.js`) inside `PracticeSetup` (`web/ui/placement.js`).
 - Russian plurals: `pluralForm` (`web/ui/i18n.js`) gives `one` / `few` / `many` for `ru` (mod-10 / mod-100 rule) and `one` / `other` otherwise. The weak-items count `home.weak.count` (`web/i18n/ru.json`, `web/ui/home.js`) uses this; the weak list is capped at 8 (`web/ui/home.js`).
 
+## Exam result (finish screen)
+- `DojoSessionExamResult.build(ctx, sx, scored)` (`web/session/exam-result.js`) builds the stored `ExamResult` of a finished exam from the core. It returns null when there is no scored attempt, no sampler seed or no course id.
+- The result lives in memory as `ctx.store.lastExamResult`. It is not written to progress.
+- `ExamResultActions` (`web/ui/results.js`) shows two buttons on the exam finish screen: `exam-result-download` saves the JSON file, `exam-result-copy` copies it to the clipboard. A short status line sits under them (`exam-result-status`).
+
 ## Unit-scope sessions (core builds the queue)
 - Courses with `srs.scope "unit"` build the daily queue in core: `web/session/queues.js` (`sessionHelpers`) calls WASM `buildSession` with the course session block, `session:*` settings overrides and answers; the result is `{queue, plan}`.
 - `web/session/counts.js` (`summarize`) takes the home numbers from the plan of the session that starts next, so home counters and sessions share one function (`buildSession`).
