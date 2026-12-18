@@ -37,3 +37,6 @@ web/*.wasm
 *[Pp]rogress*.json
 coverage/
 .venv/
+
+# dojo validate writes this when a gate runs; the bridge example is generated from points.json without it
+examples/bridge/ids.lock
