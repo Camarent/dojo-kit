@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "kind": "exam-result",
+  "course": {
+    "id": "demo"
+  },
+  "examId": "default",
+  "takenAt": "2025-10-09T08:53:20.000Z",
+  "seed": "1760000000000",
+  "score": {
+    "raw": 8,
+    "total": 8,
+    "fraction": 1,
+    "pass": true,
+    "passMark": 0.7
+  },
+  "items": [
+    {
+      "id": "geox-1",
+      "tags": [],
+      "correct": true
+    },
+    {
+      "id": "geo-1",
+      "tags": [
+        "capitals"
+      ],
+      "correct": true
+    },
+    {
+      "id": "geo-3",
+      "tags": [
+        "oceans"
+      ],
+      "correct": true
+    },
+    {
+      "id": "geo-5",
+      "tags": [
+        "continents"
+      ],
+      "correct": true
+    },
+    {
+      "id": "mathx-1",
+      "tags": [],
+      "correct": true
+    },
+    {
+      "id": "math-4",
+      "tags": [
+        "arithmetic"
+      ],
+      "correct": true
+    },
+    {
+      "id": "math-1",
+      "tags": [
+        "arithmetic"
+      ],
+      "correct": true
+    },
+    {
+      "id": "math-2",
+      "tags": [
+        "geometry"
+      ],
+      "correct": true
+    }
+  ]
+}

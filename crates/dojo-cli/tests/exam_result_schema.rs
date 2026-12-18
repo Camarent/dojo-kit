@@ -76,3 +76,14 @@ fn unknown_top_level_field_fails() {
     let err = check(&doc).unwrap_err();
     assert!(err.contains("extra"), "{err}");
 }
+
+/// The web end-to-end test (web/tests/exam-result-e2e.test.js) pins the downloaded
+/// exam-result text to this fixture, so validating the fixture validates the download.
+#[test]
+fn e2e_download_fixture_validates() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/fixtures/exam-result/e2e-download.json");
+    let text = std::fs::read_to_string(&path).unwrap();
+    let doc: Value = serde_json::from_str(&text).unwrap();
+    assert_eq!(check(&doc), Ok(()));
+}
