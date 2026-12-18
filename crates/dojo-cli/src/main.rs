@@ -5,7 +5,7 @@ mod cmd;
 mod course_files;
 mod modules;
 
-use cmd::{add::run_add, build::run_build, exam_result::run_exam_result, import_progress::run_import_progress, init::run_init, lock::run_lock, next_id::run_next_id, stats::run_stats, topic_stats::run_topic_stats, validate::run_validate};
+use cmd::{add::run_add, build::run_build, exam_result::run_exam_result, from_points::run_from_points, import_progress::run_import_progress, init::run_init, lock::run_lock, next_id::run_next_id, stats::run_stats, topic_stats::run_topic_stats, validate::run_validate};
 use course_files::{load, read, CourseFiles};
 use dojo_core::schema;
 use dojo_core::validate::{Diagnostic, Severity, ValidatorModule, all_codes};
@@ -23,7 +23,8 @@ pub(crate) const USAGE: &str = "usage: dojo schema (--out <dir> | --brief)\n    
        dojo exam-result <result.json> --course <course-dir> [--json]\n\
        dojo next-id <course-dir> <prefix> [--count N]\n\
        dojo add <course-dir> <unit-id> [--file F] [--dry-run]\n\
-       dojo import-progress <old.json> --map <id-map.json> --course <dir> [--out <file>] [--write] [--now <ISO>";
+       dojo import-progress <old.json> --map <id-map.json> --course <dir> [--out <file>] [--write] [--now <ISO>]\n\
+       dojo from-points <points.json> --out <dir> --id ID --title T [--ui-lang L] [--content-lang L] [--version V] [--force]";
 
 fn write_schemas(dir: &Path) -> std::io::Result<()> {
     fs::create_dir_all(dir)?;
@@ -54,6 +55,7 @@ fn run(args: &[String]) -> Result<u8, String> {
         [cmd, rest @ ..] if cmd == "next-id" => run_next_id(rest),
         [cmd, rest @ ..] if cmd == "add" => run_add(rest),
         [cmd, rest @ ..] if cmd == "import-progress" => run_import_progress(rest),
+        [cmd, rest @ ..] if cmd == "from-points" => run_from_points(rest),
         _ => Err(USAGE.to_string()),
     }
 }
