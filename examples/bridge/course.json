@@ -1,0 +1,28 @@
+{
+  "id": "bridge",
+  "title": "Bridge",
+  "uiLanguage": "en",
+  "contentLanguage": "en",
+  "units": [
+    {
+      "id": "main",
+      "title": "main"
+    },
+    {
+      "id": "main-detail",
+      "title": "main-detail",
+      "detail": {}
+    },
+    {
+      "id": "rules-detail",
+      "title": "rules-detail",
+      "detail": {}
+    }
+  ],
+  "tagLabels": {
+    "borrowing": "Borrowing",
+    "lifetimes": "Lifetimes",
+    "ownership": "Ownership",
+    "slices": "Slices"
+  }
+}

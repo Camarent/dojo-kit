@@ -1,0 +1,8 @@
+{"id":"ownership-1","type":"gap","unit":"main","tags":["ownership"],"prompt":"What happens to a value when its owner goes out of scope?","answers":["It is dropped and its memory is freed."]}
+{"id":"ownership-2","type":"gap","unit":"main-detail","tags":["ownership"],"prompt":"Can one value have two owners at once?","answers":["No, each value has exactly one owner."]}
+{"id":"borrowing-1","type":"gap","unit":"main","tags":["borrowing"],"prompt":"How many mutable references to one value may exist at a time?","answers":["One.","exactly one","only one"]}
+{"id":"borrowing-2","type":"gap","unit":"rules-detail","tags":["borrowing"],"prompt":"Can shared references coexist with a mutable one?","answers":["No, not while the mutable reference is alive."]}
+{"id":"lifetimes-1","type":"gap","unit":"main","tags":["lifetimes"],"prompt":"What does a lifetime annotation describe?","answers":["How long a reference stays valid."]}
+{"id":"lifetimes-2","type":"gap","unit":"main-detail","tags":["lifetimes"],"prompt":"Why does a function returning a reference need a lifetime?","answers":["The compiler must know which input the returned reference borrows from."]}
+{"id":"slices-1","type":"gap","unit":"main","tags":["slices"],"prompt":"What does a string slice point to?","answers":["A contiguous part of a string's bytes.","a part of a string"]}
+{"id":"slices-2","type":"gap","unit":"main-detail","tags":["slices"],"prompt":"What type holds a slice of a vector?","answers":["A slice of its elements, written with square brackets."]}
