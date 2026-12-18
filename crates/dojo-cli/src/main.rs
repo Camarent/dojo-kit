@@ -5,7 +5,7 @@ mod cmd;
 mod course_files;
 mod modules;
 
-use cmd::{add::run_add, build::run_build, exam_result::run_exam_result, from_points::run_from_points, import_progress::run_import_progress, init::run_init, lock::run_lock, next_id::run_next_id, stats::run_stats, topic_stats::run_topic_stats, validate::run_validate};
+use cmd::{add::run_add, build::run_build, exam_result::run_exam_result, from_points::run_from_points, import_progress::run_import_progress, init::run_init, lock::run_lock, next_id::run_next_id, srs_table::run_srs_table, stats::run_stats, topic_stats::run_topic_stats, validate::run_validate};
 use course_files::{load, read, CourseFiles};
 use dojo_core::schema;
 use dojo_core::validate::{Diagnostic, Severity, ValidatorModule, all_codes};
@@ -19,6 +19,7 @@ pub(crate) const USAGE: &str = "usage: dojo schema (--out <dir> | --brief)\n    
        dojo build <course-dir> [--out <dir>] [--wasm <file>] [--web <dir>] [--strict]\n\
        dojo init <course-id> [--title T] [--ui LANG] [--content-lang LANG] [--workspace DIR]\n\
        dojo stats <course-dir> [--json]\n\
+       dojo srs-table\n\
        dojo topic-stats <course-dir> --progress <file> [--changed-since ISO] --json\n\
        dojo exam-result <result.json> --course <course-dir> [--json]\n\
        dojo next-id <course-dir> <prefix> [--count N]\n\
@@ -56,6 +57,7 @@ fn run(args: &[String]) -> Result<u8, String> {
         [cmd, rest @ ..] if cmd == "add" => run_add(rest),
         [cmd, rest @ ..] if cmd == "import-progress" => run_import_progress(rest),
         [cmd, rest @ ..] if cmd == "from-points" => run_from_points(rest),
+        [cmd, rest @ ..] if cmd == "srs-table" => run_srs_table(rest),
         _ => Err(USAGE.to_string()),
     }
 }

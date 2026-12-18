@@ -8,6 +8,7 @@ pub(crate) mod import_progress;
 pub(crate) mod init;
 pub(crate) mod lock;
 pub(crate) mod next_id;
+pub(crate) mod srs_table;
 pub(crate) mod stats;
 pub(crate) mod topic_stats;
 pub(crate) mod validate;
