@@ -91,6 +91,7 @@ fn force_replaces_non_empty_out() -> std::io::Result<()> {
     let points = write_points(&work, POINTS)?;
     let out = work.join("course");
     fs::create_dir_all(&out)?;
+    fs::write(out.join("course.json"), "{}")?;
     fs::write(out.join("old.txt"), "old")?;
     let points_arg = points.to_string_lossy().into_owned();
     let out_arg = out.to_string_lossy().into_owned();
@@ -107,6 +108,80 @@ fn force_replaces_non_empty_out() -> std::io::Result<()> {
     assert_eq!(result.status.code(), Some(0));
     assert!(!out.join("old.txt").exists());
     assert!(out.join("course.json").is_file());
+    Ok(())
+}
+
+/// Runs `from-points --force --out <out>` with `dir` as the working dir.
+fn force_in(dir: &Path, points: &Path, out: &Path) -> std::io::Result<Output> {
+    let points = points.to_string_lossy().into_owned();
+    let out = out.to_string_lossy().into_owned();
+    Command::new(env!("CARGO_BIN_EXE_dojo"))
+        .current_dir(dir)
+        .arg("from-points")
+        .args([
+            points.as_str(),
+            "--out",
+            out.as_str(),
+            "--id",
+            "demo-course",
+            "--title",
+            "Demo",
+            "--force",
+        ])
+        .output()
+}
+
+#[test]
+fn force_refuses_out_that_is_the_working_dir() -> std::io::Result<()> {
+    let work = TempDir::new("from-points-cwd")?;
+    let points = write_points(&work, POINTS)?;
+    fs::write(work.join("course.json"), "{}")?;
+    let result = force_in(&work, &points, &work)?;
+    assert_eq!(result.status.code(), Some(2));
+    assert!(
+        work.join("course.json").is_file(),
+        "the working dir must not be deleted"
+    );
+    Ok(())
+}
+
+#[test]
+fn force_refuses_out_that_is_an_ancestor_of_the_working_dir() -> std::io::Result<()> {
+    let work = TempDir::new("from-points-ancestor")?;
+    let points = write_points(&work, POINTS)?;
+    fs::write(work.join("course.json"), "{}")?;
+    let inner = work.join("inner");
+    fs::create_dir_all(&inner)?;
+    fs::write(inner.join("keep.txt"), "mine")?;
+    let result = force_in(&inner, &points, &work)?;
+    assert_eq!(result.status.code(), Some(2));
+    assert_eq!(fs::read_to_string(inner.join("keep.txt"))?, "mine");
+    Ok(())
+}
+
+#[test]
+fn force_refuses_non_empty_out_without_course_file() -> std::io::Result<()> {
+    let work = TempDir::new("from-points-no-course")?;
+    let points = write_points(&work, POINTS)?;
+    let out = work.join("course");
+    fs::create_dir_all(&out)?;
+    fs::write(out.join("keep.txt"), "mine")?;
+    let result = force_in(&work, &points, &out)?;
+    assert_eq!(result.status.code(), Some(2));
+    assert_eq!(fs::read_to_string(out.join("keep.txt"))?, "mine");
+    Ok(())
+}
+
+#[test]
+fn force_replaces_out_that_holds_a_course_file() -> std::io::Result<()> {
+    let work = TempDir::new("from-points-decoy")?;
+    let points = write_points(&work, POINTS)?;
+    let out = work.join("course");
+    fs::create_dir_all(&out)?;
+    fs::write(out.join("course.json"), "{}")?;
+    let result = force_in(&work, &points, &out)?;
+    assert_eq!(result.status.code(), Some(0));
+    assert!(out.join("content/points.jsonl").is_file());
     Ok(())
 }
 
