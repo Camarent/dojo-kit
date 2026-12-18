@@ -10,8 +10,39 @@ pub(super) fn exam_call(name: &str, a: &Value) -> Result<Value, CallError> {
         }
         "sample" => sample(a),
         "score" => score(a),
+        "examResultBuild" => exam_result_build(a),
+        "examResultJson" => exam_result_json(a),
+        "examResultCheck" => exam_result_check(a),
         other => Err(CallError { code: "unknown_function", message: format!("unknown function `{other}`") }),
     }
+}
+
+/// `args` is a `ResultInput` in camelCase; returns the `ExamResult` as JSON.
+fn exam_result_build(a: &Value) -> Result<Value, CallError> {
+    let input: exam::ResultInput = serde_json::from_value(a.clone()).map_err(|e| bad(e.to_string()))?;
+    let result = exam::build_exam_result(input).map_err(bad)?;
+    serde_json::to_value(result).map_err(|e| bad(e.to_string()))
+}
+
+/// `args` is an `ExamResult`; returns its pretty JSON text.
+fn exam_result_json(a: &Value) -> Result<Value, CallError> {
+    let result: exam::ExamResult = serde_json::from_value(a.clone()).map_err(|e| bad(e.to_string()))?;
+    exam::to_json(&result).map(Value::String).map_err(bad)
+}
+
+/// `args` is `{result, course, items}`: an `ExamResult`, the course JSON text and the items JSONL text.
+/// Returns the diagnostics as `{severity, code, file, line, message}` objects.
+fn exam_result_check(a: &Value) -> Result<Value, CallError> {
+    let result: exam::ExamResult = serde_json::from_value(field(a, "result")?.clone()).map_err(|e| bad(format!("result: {e}")))?;
+    let course = text(a, "course")?;
+    let items = exam::parse_check_items(text(a, "items")?);
+    let diagnostics = exam::check_exam_result(&result, course, &items);
+    Ok(Value::Array(
+        diagnostics
+            .iter()
+            .map(|d| json!({ "severity": d.severity.as_str(), "code": d.code, "file": d.file, "line": d.line, "message": d.message }))
+            .collect(),
+    ))
 }
 
 fn sample(a: &Value) -> Result<Value, CallError> {

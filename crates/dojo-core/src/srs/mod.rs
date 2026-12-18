@@ -8,8 +8,10 @@ mod queue;
 mod timer;
 mod extras;
 mod weighted;
+mod table;
 
 pub use config::*;
+pub use table::srs_table_json;
 use config::{interval, max_stage};
 pub use entity::*;
 pub use queue::*;

@@ -5,6 +5,33 @@ All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.3] - 2026-12-18
+
+### Added
+
+- add dojo exam-result command
+- check exam result against course
+
+### Fixed
+
+- from-points ancestor test pins the ancestor guard and drops reflow noise
+- drop bridge ids.lock, restore validate-examples.sh mode
+- keep main.rs non-executable
+- keep lib.rs non-executable
+- drop unused catch binding in results; ignore worktree and scratch dirs
+- validate e2e download with the Rust schema validator
+- restore fr and ja examResult keys for i18n parity gate
+- exam-result build returns null without plan.exam; test the non-exam path
+- restore main.rs file mode 100644 as on the stage base
+- slim exam result check diagnostics to fit the wasm budget
+- return Result from to_json instead of expect
+
+### Changed
+
+- align module docs with the exam-result and bridge code
+- document exam-result, from-points, srs-table and the bridge example
+- add exam result section, host bridge doc, CLI lines
+
 ## [0.6.2] - 2026-12-17
 
 - Maintenance release.

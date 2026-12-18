@@ -4,7 +4,7 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["web/vendor/**", "node_modules/**", "target/**", "dist/**", "workspace/**", ".check-all-fixture-*/**"],
+    ignores: ["web/vendor/**", "node_modules/**", "target/**", "dist/**", "workspace/**", ".check-all-fixture-*/**", ".wt/**", ".work/**"],
   },
   js.configs.recommended,
   {

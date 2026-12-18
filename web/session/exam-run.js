@@ -125,6 +125,13 @@
       if (alsoClose) closeDraft(ctx, sx, doc, 'finished');
     });
     if (blocked) return { error: 'finished_elsewhere' };
+    // In memory only: the record is not written to the progress doc.
+    var result = examResultApi().build(ctx, sx, scored);
+    if (result) ctx.store.lastExamResult = result;
+  }
+
+  function examResultApi() {
+    return root.DojoSessionExamResult || (typeof require === 'function' ? require('./exam-result.js') : null);
   }
 
   function create(ctx, sx) {

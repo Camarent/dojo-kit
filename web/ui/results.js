@@ -8,6 +8,7 @@
 
   var h = preact.h;
   var html = htm.bind(h);
+  var Component = preact.Component;
 
   var DojoCommon = root.DojoCommon || (typeof require !== 'undefined' ? require('./common.js') : null) || {};
   var renderText = DojoCommon.renderText;
@@ -137,6 +138,82 @@
     </div>`;
   }
 
+  // Last exam result as JSON text: built in memory by the exam run and kept on the store only.
+  function examResultText(result) {
+    return JSON.stringify(result, null, 2);
+  }
+
+  function examResultFileName(result) {
+    var day = String(result.takenAt || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+    return 'exam-result-' + result.examId + '-' + day + '.json';
+  }
+
+  function downloadText(name, text) {
+    var url = root.URL.createObjectURL(new root.Blob([text], { type: 'application/json' }));
+    var anchor = root.document.createElement('a');
+    anchor.href = url;
+    anchor.download = name;
+    root.document.body.appendChild(anchor);
+    anchor.click();
+    root.document.body.removeChild(anchor);
+    root.URL.revokeObjectURL(url);
+  }
+
+  // Clipboard API first; a hidden textarea with execCommand where the API is missing.
+  // The textarea is removed even when execCommand is absent or throws.
+  function copyText(text) {
+    if (root.navigator && root.navigator.clipboard) return root.navigator.clipboard.writeText(text);
+    var area = root.document.createElement('textarea');
+    area.value = text;
+    root.document.body.appendChild(area);
+    try {
+      area.select();
+      var ok = root.document.execCommand('copy');
+      return ok ? Promise.resolve() : Promise.reject(new Error('copy command refused'));
+    } finally {
+      root.document.body.removeChild(area);
+    }
+  }
+
+  // Download and Copy buttons for the exam finish screen; status is a short notice under them.
+  class ExamResultActions extends Component {
+    constructor(props) {
+      super(props);
+      this.state = { status: null };
+    }
+
+    download() {
+      try {
+        downloadText(examResultFileName(this.props.result), examResultText(this.props.result));
+        this.setState({ status: 'examResult.downloaded' });
+      } catch {
+        this.setState({ status: 'examResult.failed' });
+      }
+    }
+
+    copy() {
+      var self = this;
+      try {
+        copyText(examResultText(this.props.result)).then(function () {
+          self.setState({ status: 'examResult.copied' });
+        }, function () {
+          self.setState({ status: 'examResult.failed' });
+        });
+      } catch {
+        this.setState({ status: 'examResult.failed' });
+      }
+    }
+
+    render(p, s) {
+      var t = p.t;
+      return html`<div class="row exam-result-actions">
+        <button type="button" class="btn" data-testid="exam-result-download" onClick=${this.download.bind(this)}>${t('examResult.download')}</button>
+        <button type="button" class="btn" data-testid="exam-result-copy" onClick=${this.copy.bind(this)}>${t('examResult.copy')}</button>
+        ${s.status ? html`<p class="muted" role="status" data-testid="exam-result-status">${t(s.status)}</p>` : null}
+      </div>`;
+    }
+  }
+
   // Exam-only nodes (all null outside exam): verdict, notes, parts table, short notice.
   function examNodes(t, sum, exam) {
     if (!exam) return { verdict: null, estimate: null, training: null, parts: null, note: null, short: null };
@@ -228,6 +305,7 @@
         ${x.short}
         ${s.missed}
         <${Notice} text=${p.notice} />
+        ${exam && p.store && p.store.lastExamResult ? html`<${ExamResultActions} t=${t} result=${p.store.lastExamResult} />` : null}
         ${actions(p, t, isPlacement)}
       </main>`;
     }
@@ -243,7 +321,7 @@
     return { Results: Results };
   }
 
-  var api = { create: create, SessionFinish: SessionFinish };
+  var api = { create: create, SessionFinish: SessionFinish, ExamResultActions: ExamResultActions };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.DojoResults = api;
 })(typeof self !== 'undefined' ? self : this);

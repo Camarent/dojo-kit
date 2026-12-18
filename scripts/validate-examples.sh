@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs `dojo validate <dir> --strict` on every shipped example course: any warning or error sets exit 1.
-# Usage: scripts/validate-examples.sh [course-dir...]   (default: examples/demo examples/showcase examples/listening)
+# Usage: scripts/validate-examples.sh [course-dir...]   (default: examples/demo examples/showcase examples/listening examples/bridge)
 # Relative dirs resolve from the framework root, so the script runs from any cwd.
 # Exit: 0 every course validates clean, 1 a course has a warning or error, 2 a course dir does not exist.
 set -u
@@ -8,7 +8,7 @@ set -u
 FW_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 if [ $# -eq 0 ]; then
-    set -- examples/demo examples/showcase examples/listening
+    set -- examples/demo examples/showcase examples/listening examples/bridge
 fi
 
 rc=0

@@ -12,6 +12,7 @@ Small courses and one plugin that show the course format. Not shipped in builds.
 - `examples/demo/course.json` - minimal course (geography and math units, incl. an `examOnly` unit).
 - `examples/listening/course.json` - one-unit listening course ("Count the beeps") with audio stimuli from `make-audio.js`.
 - `examples/showcase/course.json` - course (shapes and numbers units) that the CLI test `crates/dojo-cli/tests/showcase.rs` builds and validates.
+- `examples/bridge/` - host bridge example: `points.json` (learning points) and the course built from it, `course.json` and `content/points.jsonl`. Built by `dojo from-points`; the flow is in [HOST-BRIDGE.md](../HOST-BRIDGE.md).
 - The ja-readings plugin lives in `modules/ja/examples/ja-readings/` (see `docs/modules/modules.md`), not in this folder.
 
 ## Invariants and gotchas

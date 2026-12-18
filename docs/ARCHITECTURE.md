@@ -5,7 +5,8 @@ dojo-kit is a public MIT framework for building exam or practice trainers from y
 
 ## Modules
 - [crates/dojo-core](modules/crates.md) - pure Rust logic: content model, answer checks (incl. gap retry readings, `gapVerdict`, and order alternatives `altOrders` via `checkOrder`), SRS and placement marking (per-unit `newPerDay` caps, unit `srs.ladder` and `dropOnWrong`, `buildQueue`, `ladderForUnit`, `dropForUnit`, `newOrder`), entity groups and progress bars (`groupCounts`, group caps in `buildQueue`; `groups/`), topic review (one item per topic by weakest aspect, `topics` arg of `buildQueue`, `itemAspects`, `topicLevels`), progress merge, exam sampling and scoring (timing, scoring parts), validation.
-- [crates/dojo-cli](modules/crates.md) - the `dojo` binary: validate, lock, build, stats, next-id, init, add, schema, import-progress.
+- [crates/dojo-cli](modules/crates.md) - the `dojo` binary: validate, lock, build, stats, next-id, init, add, schema, import-progress, exam-result, from-points, srs-table.
+- [host bridge](HOST-BRIDGE.md) - turns a host's learning points into a course (`from-points`), reads the SRS table (`srs-table`) and imports stored exam results (`exam-result`).
 - [crates/dojo-wasm](modules/crates.md) - cdylib with a JSON-string ABI over dojo-core for the browser.
 - Validator modules: `ValidatorModule` (`crates/dojo-core/src/validate/module.rs`); module crates in `modules/<id>/rust` (`ja`, `ru`), mapped by the registry `modules/registry`; `modules/<id>/module.json` manifests. Details in [crates/dojo-core](modules/crates.md).
 - [web](modules/web.md) - Preact app shell, catalog (browse, search, item detail), home screen (exam countdown, extra new items, group cards, progress bars), settings (theme, exam date, per-unit and per-group overrides, plugin settings), exam picker, storage adapters, session engine (per-unit new caps, practice, exams with timer groups, training, scored results, exam resume from a saved draft, placement self-assessment, gap retry, override, intro for new items), question-type UIs, speech playback (`DojoSpeech`), audio pack playback (`DojoAudio`), per-question timer, errorWeighted queue, `DojoExt` plugin hooks, i18n, styles, dev server.
@@ -39,7 +40,7 @@ dojo-kit is a public MIT framework for building exam or practice trainers from y
 
 ## Entry points
 - `./dojo` (repo root) - bash wrapper: builds `dojo-cli` (and the WASM for `build`) when sources are newer, then runs the binary. Honours `CARGO_TARGET_DIR`. Path arguments are resolved against the caller's cwd, not the repo root.
-- `dojo` binary: `crates/dojo-cli/src/main.rs` `main`; commands dispatched in `run` at `crates/dojo-cli/src/main.rs`. `dojo schema --out schema` writes the committed `course`, `item` and `topic-stats` JSON Schemas. `dojo topic-stats` (`crates/dojo-cli/src/cmd/topic_stats.rs`) prints a `TopicStats` document read-only.
+- `dojo` binary: `crates/dojo-cli/src/main.rs` `main`; commands dispatched in `run` at `crates/dojo-cli/src/main.rs`. `dojo schema --out schema` writes the committed `course`, `item`, `topic-stats` and `exam-result` JSON Schemas. `dojo topic-stats` (`crates/dojo-cli/src/cmd/topic_stats.rs`) prints a `TopicStats` document read-only.
 - Browser: `web/boot.js` (runs on load, `index.html` embeds it).
 - Dev server: `node web/dev/serve.js <dist/courseId> [port]`.
 - WASM exports: `alloc`, `dealloc`, `call` in `crates/dojo-wasm/src/lib.rs`.

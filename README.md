@@ -47,6 +47,14 @@ Screens of the [examples/showcase](examples/showcase) course, the demo behind th
    ./dojo validate workspace/<course> [--json]   # checks course.json and content/*.jsonl
    ```
 
+## Commands
+
+- `dojo exam-result <result.json> --course <dir> [--json]`: check a stored exam result against its course and print its score.
+- `dojo from-points <points.json> --out <dir> --id ID --title T`: build a course folder from a host's learning points.
+- `dojo srs-table`: print the SRS ladder table as JSON.
+
+A host app that uses these commands is described in [docs/HOST-BRIDGE.md](docs/HOST-BRIDGE.md).
+
 `./dojo schema --brief` prints the item-type cheat-sheet (main fields; `schema/course.schema.json` is the complete reference); `./dojo stats <course-dir>` and `./dojo next-id <course-dir> <prefix>` are also available. Exit codes: 0 ok, 1 validation or build refusal, 2 usage or I/O error.
 
 ## Using a release

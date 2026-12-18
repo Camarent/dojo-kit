@@ -3,6 +3,10 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
+#[cfg(test)]
+#[path = "tests_course_version.rs"]
+mod tests_course_version;
+
 pub use super::srs_config::{SrsConfig, SrsScope};
 use super::{AudioConfig, ItemType, NewOrder, SpeechConfig, TimerConfig, TopicsConfig};
 
@@ -243,6 +247,9 @@ pub struct Course {
     pub id: String,
     pub title: String,
     pub ui_language: String,
+    /// Course content version, free text. Absent = no version declared.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub content_language: Option<String>,
     #[schemars(length(min = 1))]

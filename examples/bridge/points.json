@@ -1,0 +1,10 @@
+[
+  {"conceptId":"ownership","conceptName":"Ownership","question":"What happens to a value when its owner goes out of scope?","answer":"It is dropped and its memory is freed.","priority":"core"},
+  {"conceptId":"ownership","conceptName":"Ownership","question":"Can one value have two owners at once?","answer":"No, each value has exactly one owner.","priority":"detail"},
+  {"conceptId":"borrowing","conceptName":"Borrowing","question":"How many mutable references to one value may exist at a time?","answer":"One.","accepted":["exactly one","only one"],"priority":"core"},
+  {"conceptId":"borrowing","conceptName":"Borrowing","question":"Can shared references coexist with a mutable one?","answer":"No, not while the mutable reference is alive.","priority":"detail","unit":"rules"},
+  {"conceptId":"lifetimes","conceptName":"Lifetimes","question":"What does a lifetime annotation describe?","answer":"How long a reference stays valid.","priority":"core"},
+  {"conceptId":"lifetimes","conceptName":"Lifetimes","question":"Why does a function returning a reference need a lifetime?","answer":"The compiler must know which input the returned reference borrows from.","priority":"detail"},
+  {"conceptId":"slices","conceptName":"Slices","question":"What does a string slice point to?","answer":"A contiguous part of a string's bytes.","accepted":["a part of a string"],"priority":"core"},
+  {"conceptId":"slices","conceptName":"Slices","question":"What type holds a slice of a vector?","answer":"A slice of its elements, written with square brackets.","priority":"detail"}
+]
