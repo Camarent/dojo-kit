@@ -186,7 +186,7 @@
       try {
         downloadText(examResultFileName(this.props.result), examResultText(this.props.result));
         this.setState({ status: 'examResult.downloaded' });
-      } catch (err) {
+      } catch {
         this.setState({ status: 'examResult.failed' });
       }
     }
