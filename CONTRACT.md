@@ -40,6 +40,7 @@ The `./dojo` wrapper script at the repo root builds the CLI (and the WASM for `b
 
 ## 4. Content model (authoring format)
 - `course.json`: `{ id, title, uiLanguage, contentLanguage, types, modes, exam / exams[], units:[{id,title,placement?,newPerDay?,newOrder?,srs?,detail?,examOnly?}], srs?, srsByType?, newOrder?, learnedStage?, topics?, theme?, allowOverride?, introNew?, dontKnow?, placement?, speech?, markup?, ruby?, captions?, normalize?, inputScript?, groups?, bars?, tagLabels?, plugins?, detail?, breakdown?, scripts?, audio?, timer?, confusions? }`. `breakdown` is the opt-in Kanji/Han breakdown config (`crates/dojo-core/src/content/course.rs`, `Course.breakdown`); `scripts` is a course-level list of script paths, at most 20 entries, checked by the course validation in `crates/dojo-core/src/validate/course.rs`. Everything but identity and units is optional with defaults; `dojo schema --brief` prints the cheat-sheet and `schema/` holds the full JSON Schema.
+  - `version`: optional course content version string. The exam result check compares it with the `course.version` of a stored result (warning `result_version_differs`); `dojo from-points` writes it only when `--version` is given.
   - `markup`: name of the text markup used by `DojoExt.text` / `DojoExt.plain`: a plugin-registered name, or the built-in `ruby` (`{base|reading}` renders as `<ruby>base<rt>reading</rt></ruby>`; `plain` keeps the base, so search and speech never see readings). `normalize`: `{fold: [[from, to], ...]}` character folding applied to typed answers (limits: `bad_fold`, `fold_too_large`). `introNew`: show the intro card once before the first question of a new entity.
   - `speech`: `{lang?, rate?, voices?: {<role>: {pitch?, rate?, match?, prefer?}}}`. `prefer` is a list of case-insensitive JavaScript regex sources matched against voice names, earlier = better; a matching voice ranks first within the language pool (after an exact `name` or `match` hit) and outranks the `registerVoiceRank` hook, which stays as an escape hatch. An invalid pattern is `bad_voice_pattern` (error; the check is structural: empty, unbalanced `(`/`[`, dangling `\`, nothing to repeat) and is skipped at runtime.
   - `ruby`: `{skip?, skipTag?, skipKey?, checkQuestions?, drillTags?, drillUnits?}`; readings of the built-in `{base|reading}` markup are hidden when every kanji of `base` is in the skip set = Han characters of `skip` plus those of the string at item path `skipKey` (default `meta.kanji`) of items tagged `skipTag`. Display only. `drillTags` / `drillUnits` (lists) mark kanji-drill items: they are exempt from the ruby checks (the headword stays bare, ruby would give away the answer). `checkQuestions: true` (opt-in, needs `markup: ruby` and `skip` or `skipTag`) checks question prompt and options against the skip set: warnings `ruby_on_skip_kanji` and `ruby_missing` (`modules/ja/rust/src/ruby.rs`).
@@ -115,6 +116,9 @@ JS, in `web/storage.js`. Interface: `load()`, `update(fn)` (load -> merge -> sav
 - `dojo init <course-id> [--title T] [--ui LANG] [--content-lang LANG] [--workspace DIR]`: scaffolds a minimal course (default `workspace/<course-id>/`).
 - `dojo import-progress <old.json> --map <id-map.json> --course <dir> [--out <file>] [--write] [--now <ISO>]`: converts legacy progress to v:1; dry-run unless `--write`.
 - `dojo stats <course-dir> [--json]`, `dojo next-id <course-dir> <prefix> [--count N]`, `dojo add <course-dir> <unit-id> [--file F] [--dry-run]` (appends items from JSON on stdin or a file, all-or-nothing, assigns ids above the highest existing).
+- `dojo exam-result <result.json> --course <course-dir> [--json]`: checks a stored exam result against its course; the check codes are in section 14.
+- `dojo from-points <points.json> --out <dir> --id ID --title T [--ui-lang L] [--content-lang L] [--version V] [--force]`: writes a course from a list of learning points (`course_from_points`); run `dojo validate` on the output after it.
+- `dojo srs-table`: prints the SRS ladder table as JSON (`srs_table_json`).
 - Exit codes: 0 ok, 1 validation or build refusal, 2 usage or I/O error.
 - Validator codes: the built-in list is `CODES` (`crates/dojo-core/src/validate/codes.rs`); its length is `CODES.len()` and is not fixed in this document. It pins the module codes `module_missing` and `module_key_unlisted`. Module codes (e.g. `ruby_*`) live in `modules/<id>/rust` and merge via `all_codes`. `dojo schema --brief` prints built-in plus registry module codes under "VALIDATOR CODES". `validate(course_text, files, lock)` keeps its signature; `validate_with_modules` takes the module list.
 
@@ -217,3 +221,33 @@ The `artifact` target is the only one implemented: default storage artifact-db w
 - Missing module: a listed id with no loadable `module.json` fails with `module "<id>" not found (<origin>): no modules/<id>/module.json`, where origin is `listed in course.json modules`, `requested by language pack "<lang>"` or `required by module "<id>"`. Validator code `module_missing` (error, file `course.json`).
 - `module_key_unlisted` (error): a course key or markup that a module provides, while the module is not in the course `modules` list.
 - A folder whose `module.json` does not load is left out of the available-modules listing; a course that lists its id still fails with `module_missing`.
+
+## 14. Exam result document
+A finished exam attempt is stored as one `exam-result.json` document. Its JSON Schema is `exam-result.schema.json`, written by `dojo schema --out` next to the other schemas. The Rust type is `ExamResult` (`crates/dojo-core/src/exam/result.rs`); fields are camelCase.
+- `v`: integer layout version (`EXAM_RESULT_VERSION`, 1).
+- `kind`: always `"exam-result"` (`EXAM_RESULT_KIND`).
+- `course`: `{id, version?}` (`CourseRef`): the course the exam belongs to.
+- `examId`: id of the exam in the course.
+- `takenAt`: time the attempt finished, ISO 8601 UTC ending in `Z`.
+- `seed`: decimal string of the u64 sampler seed.
+- `score`: the `Score` fields (`raw`, `total`, `fraction`, `pass`, optional `parts`, `totalPoints`, `estimate`) plus `passMark` (the pass rule applied) and optional `passPoints`.
+- `items`: one entry per sampled item, in sample order: `{id, tags[], correct, ms?}`. An unanswered item is `correct: false`. The exam size is the length of `items`.
+- `note?`: learner free text, at most `NOTE_MAX_CHARS` (2000) characters.
+
+Versioning: `v` names the layout. The document, `course` and each `items` entry reject unknown fields (`deny_unknown_fields`); `score` does not.
+
+Check codes (`check_exam_result` in `crates/dojo-core/src/exam/result_check.rs`; diagnostics use file `exam result`):
+- `result_course_mismatch` (error): the result course id is not the course id.
+- `result_exam_unknown` (error): the exam id is not in the course, or the course text does not parse.
+- `result_item_unknown` (error): a result item id is not a course item.
+- `result_tag_unknown` (error): a result item tag is not a tag of its course item.
+- `result_score_mismatch` (error): stored `raw`, `total`, `totalPoints` or `pass` differ from the recomputed score, or the score cannot be recomputed.
+- `result_seed_bad` (error): `seed` is not a decimal u64.
+- `result_version_differs` (warning): the result course version differs from the course `version`.
+
+The check recomputes the score from `items` and the exam config; it does not re-run the sampler.
+
+Rules:
+- Storing an exam result never sets `resetAt`.
+- The exam sampler stays deterministic: the same `seed` and `now` give the same sample (fixed splitmix64 PRNG, checked against vectors).
+- The last result lives in memory on the store (`ctx.store.lastExamResult`). It is not written to the progress document.
