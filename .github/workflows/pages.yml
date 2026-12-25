@@ -33,7 +33,7 @@ jobs:
             0) echo "root-absolute URL in dist/showcase" >&2; exit 1 ;;
             *) echo "grep failed: dist/showcase missing or unreadable" >&2; exit 1 ;;
           esac
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist/showcase
 
